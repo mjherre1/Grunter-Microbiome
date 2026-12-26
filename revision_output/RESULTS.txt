@@ -1,0 +1,1046 @@
+Grunter microbiome revision statistics
+R R version 4.4.0 (2024-04-24)
+Started 2026-12-06 20:08:40
+
+== Data ==
+Samples 78  ASVs 7578
+Read depth after filters: min 6812  max 40925
+Fish 26  species Hephaestus_carbo, Hephaestus_fuliginosus, Hephaestus_tulliensis, Kuhlia_rupestris, Leiopotherapon_unicolor, Scortum_parviceps
+
+== Mean relative abundance (sample proportions, then species x region means) ==
+SILVA 138 Firmicutes is reported as Bacillota, Proteobacteria as Pseudomonadota.
+Bacillota column used: Firmicutes
+Fusobacteriota column used: Fusobacteriota
+  Hephaestus_carbo Foregut  Bacillota  56.1   Fusobacteriota   4.2
+  Hephaestus_fuliginosus Foregut  Bacillota  59.1   Fusobacteriota  26.0
+  Hephaestus_tulliensis Foregut  Bacillota  66.9   Fusobacteriota  16.2
+  Kuhlia_rupestris Foregut  Bacillota  71.3   Fusobacteriota   6.8
+  Leiopotherapon_unicolor Foregut  Bacillota  45.4   Fusobacteriota   1.9
+  Scortum_parviceps Foregut  Bacillota  36.5   Fusobacteriota  17.0
+  Hephaestus_carbo Midgut  Bacillota  69.4   Fusobacteriota   5.9
+  Hephaestus_fuliginosus Midgut  Bacillota  62.1   Fusobacteriota  29.2
+  Hephaestus_tulliensis Midgut  Bacillota  76.3   Fusobacteriota  20.6
+  Kuhlia_rupestris Midgut  Bacillota  66.0   Fusobacteriota  19.0
+  Leiopotherapon_unicolor Midgut  Bacillota  52.1   Fusobacteriota  14.5
+  Scortum_parviceps Midgut  Bacillota  49.7   Fusobacteriota  40.6
+  Hephaestus_carbo Hindgut  Bacillota  64.4   Fusobacteriota  29.2
+  Hephaestus_fuliginosus Hindgut  Bacillota  67.0   Fusobacteriota  29.2
+  Hephaestus_tulliensis Hindgut  Bacillota  61.8   Fusobacteriota  30.3
+  Kuhlia_rupestris Hindgut  Bacillota  55.9   Fusobacteriota  38.4
+  Leiopotherapon_unicolor Hindgut  Bacillota  54.4   Fusobacteriota   8.3
+  Scortum_parviceps Hindgut  Bacillota  49.4   Fusobacteriota  46.7
+
+== Unique ASVs by species and gut region (presence in any sample) ==
+  Hephaestus_carbo  FG 258  MG 172  HG 168  shared 105
+  Hephaestus_fuliginosus  FG 507  MG 366  HG 651  shared 286
+  Hephaestus_tulliensis  FG 456  MG 348  HG 631  shared 287
+  Kuhlia_rupestris  FG 377  MG 327  HG 303  shared 123
+  Leiopotherapon_unicolor  FG 213  MG 212  HG 340  shared 70
+  Scortum_parviceps  FG 1135  MG 522  HG 678  shared 166
+
+Loaded tree /Users/michelle/Documents/Betancur Lab SIO/Microbiome Analysis/E-PGLS/Terapontoidei_CON_TREE.nwk with 87 tips
+
+
+######## FULL ########
+Tree tips: Kuhlia_rupestris, Hephaestus_carbo, Leiopotherapon_unicolor, Hephaestus_fuliginosus, Hephaestus_tulliensis, Scortum_parviceps
+Kuhlia pendant branch 46.09; terapontid crown depth 25.88 (tree units, Myr on the time-calibrated consensus)
+                                        Species      Diet n_samples n_fish
+Hephaestus_carbo               Hephaestus_carbo Carnivore         9      3
+Hephaestus_fuliginosus   Hephaestus_fuliginosus  Omnivore        15      5
+Hephaestus_tulliensis     Hephaestus_tulliensis  Omnivore        15      5
+Kuhlia_rupestris               Kuhlia_rupestris Carnivore        15      5
+Leiopotherapon_unicolor Leiopotherapon_unicolor Carnivore         9      3
+Scortum_parviceps             Scortum_parviceps Herbivore        15      5
+                        shannon_mean shannon_min shannon_max chao_mean chao_min
+Hephaestus_carbo            3.920497    2.926216    5.163473  143.4645  70.5000
+Hephaestus_fuliginosus      5.080179    4.469788    5.486691  345.3262 161.3333
+Hephaestus_tulliensis       4.987424    3.889445    5.483253  289.2686 132.2727
+Kuhlia_rupestris            4.086599    2.668619    5.126905  149.7057  71.0000
+Leiopotherapon_unicolor     4.340470    3.153804    4.920358  145.4545  47.0000
+Scortum_parviceps           4.724590    3.980043    6.082050  294.1590 173.0000
+                        chao_max
+Hephaestus_carbo        222.0000
+Hephaestus_fuliginosus  504.7742
+Hephaestus_tulliensis   418.2000
+Kuhlia_rupestris        241.1000
+Leiopotherapon_unicolor 248.0909
+Scortum_parviceps       567.0278
+               Diet n_samples n_fish shannon_mean shannon_min shannon_max
+Carnivore Carnivore        33     11     4.110536    2.668619    5.163473
+Omnivore   Omnivore        30     10     5.033801    3.889445    5.486691
+Herbivore Herbivore        15      5     4.724590    3.980043    6.082050
+          chao_mean
+Carnivore  146.8441
+Omnivore   317.2974
+Herbivore  294.1590
+NMDS stress 0.193  convergent 1
+
+[FULL] uncorrected ANOVA shannon
+Analysis of Variance Table
+
+Response: shannon
+          Df  Sum Sq Mean Sq F value    Pr(>F)    
+Diet       2 13.7637  6.8818 20.2909 1.121e-07 ***
+GutRegion  2  1.7877  0.8939  2.6355   0.07879 .  
+Species    3  0.8740  0.2913  0.8590   0.46659    
+Residuals 70 23.7411  0.3392                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[FULL] uncorrected Tukey shannon ~ Diet
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reformulate("Diet", response), data = meta)
+
+$Diet
+                          diff        lwr       upr     p adj
+Omnivore-Carnivore   0.9232650  0.5653771 1.2811529 0.0000001
+Herbivore-Carnivore  0.6140541  0.1722677 1.0558405 0.0038930
+Herbivore-Omnivore  -0.3092109 -0.7578471 0.1394253 0.2321482
+
+[FULL] uncorrected Tukey shannon ~ GutRegion
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reformulate("GutRegion", response), data = meta)
+
+$GutRegion
+                      diff        lwr       upr     p adj
+Midgut-Foregut  -0.3621490 -0.8365474 0.1122493 0.1683312
+Hindgut-Foregut -0.2501606 -0.7245590 0.2242377 0.4216386
+Hindgut-Midgut   0.1119884 -0.3624100 0.5863868 0.8393485
+
+
+[FULL] uncorrected ANOVA chao1
+Analysis of Variance Table
+
+Response: chao1
+          Df Sum Sq Mean Sq F value    Pr(>F)    
+Diet       2 509577  254789 40.2118 2.357e-12 ***
+GutRegion  2  71039   35520  5.6059  0.005518 ** 
+Species    3  23811    7937  1.2527  0.297368    
+Residuals 70 443531    6336                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[FULL] uncorrected Tukey chao1 ~ Diet
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reformulate("Diet", response), data = meta)
+
+$Diet
+                         diff       lwr       upr     p adj
+Omnivore-Carnivore  170.45325 119.34778 221.55872 0.0000000
+Herbivore-Carnivore 147.31481  84.22884 210.40078 0.0000011
+Herbivore-Omnivore  -23.13844 -87.20254  40.92566 0.6647701
+
+[FULL] uncorrected Tukey chao1 ~ GutRegion
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reformulate("GutRegion", response), data = meta)
+
+$GutRegion
+                     diff         lwr       upr     p adj
+Midgut-Foregut  -28.78506 -104.473114  46.90299 0.6361104
+Hindgut-Foregut  44.57339  -31.114665 120.26144 0.3418920
+Hindgut-Midgut   73.35845   -2.329603 149.04650 0.0594667
+
+
+[FULL] LMM shannon ~ Diet + GutRegion + (1 | Individual)
+Type II Analysis of Variance Table with Kenward-Roger's method
+          Sum Sq Mean Sq NumDF DenDF F value    Pr(>F)    
+Diet      3.9509 1.97547     2    23 10.4430 0.0005931 ***
+GutRegion 1.7877 0.89385     2    50  4.7252 0.0131939 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: form
+   Data: meta
+Control: lmerControl(optimizer = "bobyqa")
+
+REML criterion at convergence: 129.3
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-3.05280 -0.46334  0.06805  0.55393  2.06312 
+
+Random effects:
+ Groups     Name        Variance Std.Dev.
+ Individual (Intercept) 0.1566   0.3957  
+ Residual               0.1892   0.4349  
+Number of obs: 78, groups:  Individual, 26
+
+Fixed effects:
+                 Estimate Std. Error      df t value Pr(>|t|)    
+(Intercept)        4.3146     0.1575 34.5913  27.387  < 2e-16 ***
+DietOmnivore       0.9233     0.2048 23.0000   4.509 0.000158 ***
+DietHerbivore      0.6141     0.2528 23.0000   2.429 0.023357 *  
+GutRegionMidgut   -0.3621     0.1206 50.0000  -3.002 0.004176 ** 
+GutRegionHindgut  -0.2502     0.1206 50.0000  -2.074 0.043267 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) DtOmnv DtHrbv GtRgnM
+DietOmnivor -0.619                     
+DietHerbivr -0.501  0.386              
+GutRegnMdgt -0.383  0.000  0.000       
+GutRgnHndgt -0.383  0.000  0.000  0.500
+[FULL] LMM Tukey shannon Diet
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: lmer(formula = form, data = meta, REML = TRUE, control = lmerControl(optimizer = "bobyqa"))
+
+Linear Hypotheses:
+                           Estimate Std. Error z value Pr(>|z|)    
+Omnivore - Carnivore == 0    0.9233     0.2048   4.509   <0.001 ***
+Herbivore - Carnivore == 0   0.6141     0.2528   2.429   0.0398 *  
+Herbivore - Omnivore == 0   -0.3092     0.2567  -1.205   0.4481    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+[FULL] LMM Tukey shannon GutRegion
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: lmer(formula = form, data = meta, REML = TRUE, control = lmerControl(optimizer = "bobyqa"))
+
+Linear Hypotheses:
+                       Estimate Std. Error z value Pr(>|z|)   
+Midgut - Foregut == 0   -0.3621     0.1206  -3.002  0.00776 **
+Hindgut - Foregut == 0  -0.2502     0.1206  -2.074  0.09530 . 
+Hindgut - Midgut == 0    0.1120     0.1206   0.928  0.62230   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+
+[FULL] LMM chao1 ~ Diet + GutRegion + (1 | Individual)
+Type II Analysis of Variance Table with Kenward-Roger's method
+          Sum Sq Mean Sq NumDF DenDF F value    Pr(>F)    
+Diet      154971   77486     2    23 20.8293 6.881e-06 ***
+GutRegion  71039   35520     2    50  9.5482 0.0003075 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: form
+   Data: meta
+Control: lmerControl(optimizer = "bobyqa")
+
+REML criterion at convergence: 849.7
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-1.89571 -0.54733 -0.01207  0.46684  2.59391 
+
+Random effects:
+ Groups     Name        Variance Std.Dev.
+ Individual (Intercept) 2837     53.27   
+ Residual               3720     60.99   
+Number of obs: 78, groups:  Individual, 26
+
+Fixed effects:
+                 Estimate Std. Error     df t value Pr(>|t|)    
+(Intercept)        141.58      21.59  35.29   6.558 1.38e-07 ***
+DietOmnivore       170.45      27.90  23.00   6.109 3.12e-06 ***
+DietHerbivore      147.31      34.44  23.00   4.277 0.000282 ***
+GutRegionMidgut    -28.79      16.92  50.00  -1.702 0.095036 .  
+GutRegionHindgut    44.57      16.92  50.00   2.635 0.011174 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) DtOmnv DtHrbv GtRgnM
+DietOmnivor -0.615                     
+DietHerbivr -0.499  0.386              
+GutRegnMdgt -0.392  0.000  0.000       
+GutRgnHndgt -0.392  0.000  0.000  0.500
+[FULL] LMM Tukey chao1 Diet
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: lmer(formula = form, data = meta, REML = TRUE, control = lmerControl(optimizer = "bobyqa"))
+
+Linear Hypotheses:
+                           Estimate Std. Error z value Pr(>|z|)    
+Omnivore - Carnivore == 0    170.45      27.90   6.109  < 1e-05 ***
+Herbivore - Carnivore == 0   147.31      34.44   4.277 4.62e-05 ***
+Herbivore - Omnivore == 0    -23.14      34.97  -0.662    0.784    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+[FULL] LMM Tukey chao1 GutRegion
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: lmer(formula = form, data = meta, REML = TRUE, control = lmerControl(optimizer = "bobyqa"))
+
+Linear Hypotheses:
+                       Estimate Std. Error z value Pr(>|z|)    
+Midgut - Foregut == 0    -28.79      16.92  -1.702    0.205    
+Hindgut - Foregut == 0    44.57      16.92   2.635    0.023 *  
+Hindgut - Midgut == 0     73.36      16.92   4.337   <0.001 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+
+[FULL] PERMANOVA uncorrected Diet + GutRegion + Species
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = comm ~ Diet + GutRegion + Species, data = meta, permutations = 999, method = "bray", by = "terms")
+          Df SumOfSqs      R2      F Pr(>F)    
+Diet       2   3.5337 0.13514 6.4507  0.001 ***
+GutRegion  2   1.0517 0.04022 1.9199  0.003 ** 
+Species    3   2.3904 0.09142 2.9091  0.001 ***
+Residual  70  19.1731 0.73323                  
+Total     77  26.1490 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[FULL] PERMANOVA gut region, permutations within fish
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Blocks:  meta$Individual 
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = comm ~ GutRegion, data = meta, permutations = how(nperm = 999, blocks = meta$Individual), method = "bray", by = "terms")
+          Df SumOfSqs      R2      F Pr(>F)    
+GutRegion  2   1.0517 0.04022 1.5715  0.001 ***
+Residual  75  25.0973 0.95978                  
+Total     77  26.1490 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[FULL] PERMANOVA diet, whole fish permuted
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Plots: meta$Individual, plot permutation: free
+Permutation: none
+Number of permutations: 999
+
+adonis2(formula = comm ~ Diet, data = meta, permutations = fish_how, method = "bray", by = "terms")
+         Df SumOfSqs      R2      F Pr(>F)    
+Diet      2   3.5337 0.13514 5.8595  0.001 ***
+Residual 75  22.6153 0.86486                  
+Total    77  26.1490 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[FULL] PERMANOVA species, whole fish permuted
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Plots: meta$Individual, plot permutation: free
+Permutation: none
+Number of permutations: 999
+
+adonis2(formula = comm ~ Species, data = meta, permutations = fish_how, method = "bray", by = "terms")
+         Df SumOfSqs      R2     F Pr(>F)    
+Species   5   5.9242 0.22655 4.218  0.001 ***
+Residual 72  20.2249 0.77345                 
+Total    77  26.1490 1.00000                 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+[FULL] Pagel lambda shannon = 1.101  logL -2.816  logL0 -3.567  P = 0.220
+[FULL] AIC shannon (species means, n = 6)
+  model df       AIC     AICc weight_AIC weight_AICc
+1   ols  2 11.133760 15.13376  0.2983804 0.334416270
+2    bm  2  9.763986 13.76399  0.5918516 0.663330450
+3    ou  3 13.133760 25.13376  0.1097680 0.002253279
+
+[FULL] Pagel lambda chao1 = 1.239  logL -32.401  logL0 -35.074  P = 0.021
+[FULL] AIC chao1 (species means, n = 6)
+  model df      AIC     AICc weight_AIC weight_AICc
+1   ols  2 74.14729 78.14729 0.23464560 0.256370510
+2    bm  2 72.02210 76.02210 0.67903310 0.741902080
+3    ou  3 76.14729 88.14729 0.08632129 0.001727411
+
+[FULL] Pagel lambda MDS1 = 1.229  logL 1.015  logL0 -1.475  P = 0.026
+[FULL] AIC MDS1 (species means, n = 6)
+  model df      AIC      AICc weight_AIC weight_AICc
+1   ols  2 6.950881 10.950881 0.24063032 0.263531635
+2    bm  2 4.900324  8.900324 0.67084674 0.734692702
+3    ou  3 8.950881 20.950881 0.08852295 0.001775662
+
+[FULL] Pagel lambda MDS2 = 0.000  logL 3.890  logL0 3.890  P = 1.000
+[FULL] AIC MDS2 (species means, n = 6)
+  model df       AIC       AICc weight_AIC weight_AICc
+1   ols  2 -3.779632  0.2203677  0.5108485  0.62641485
+2    bm  2 -2.723174  1.2768261  0.3012209  0.36936440
+3    ou  3 -1.779632 10.2203677  0.1879306  0.00422075
+
+[FULL] MCMCglmm shannon
+                  post.mean   l-95% CI     u-95% CI eff.samp pMCMC
+(Intercept)       4.3096646  3.7517167  4.833965094 2000.000 0.001
+DietOmnivore      0.9172414  0.2384338  1.723959695 2000.000 0.031
+DietHerbivore     0.5923098 -0.3193078  1.432469849 1850.702 0.139
+GutRegionMidgut  -0.3609657 -0.6109942 -0.128630299 2000.000 0.005
+GutRegionHindgut -0.2506894 -0.4840887 -0.009986774 2000.000 0.041
+lambda mean 0.105  95% CI 0.002 to 0.596
+variance means  phylo 0.205  species 0.060  individual 0.164  units 0.204
+ESS VCV: phylo=2000, Species=2000, Individual=2000, units=1868
+                                         
+           Stationarity start     p-value
+           test         iteration        
+phylo      passed       1         0.173  
+Species    passed       1         0.979  
+Individual passed       1         0.117  
+units      passed       1         0.943  
+                                     
+           Halfwidth Mean   Halfwidth
+           test                      
+phylo      failed    0.2054 0.14786  
+Species    failed    0.0605 0.01380  
+Individual passed    0.1643 0.00356  
+units      passed    0.2038 0.00205  
+
+[FULL] MCMCglmm chao1
+                 post.mean  l-95% CI   u-95% CI eff.samp pMCMC
+(Intercept)      141.08040  84.51706 190.738289 2199.491 0.004
+DietOmnivore     170.03086 102.39950 241.240722 2000.000 0.004
+DietHerbivore    145.75043  64.90111 227.243921 2000.000 0.007
+GutRegionMidgut  -28.62813 -61.89117   5.634345 2000.000 0.094
+GutRegionHindgut  44.50619  10.65025  78.330496 2000.000 0.010
+lambda mean 0.033  95% CI 0.000 to 0.356
+variance means  phylo 696.646  species 361.392  individual 2837.244  units 4044.864
+ESS VCV: phylo=2000, Species=2000, Individual=2000, units=1696
+                                         
+           Stationarity start     p-value
+           test         iteration        
+phylo      passed       1         0.433  
+Species    passed       1         0.751  
+Individual passed       1         0.234  
+units      passed       1         0.890  
+                                   
+           Halfwidth Mean Halfwidth
+           test                    
+phylo      failed     697 419.2    
+Species    failed     361 127.2    
+Individual passed    2837  65.2    
+units      passed    4045  45.0    
+
+[FULL] MCMCglmm MDS1
+                   post.mean     l-95% CI    u-95% CI eff.samp  pMCMC
+(Intercept)      -0.41492297 -0.926262337 -0.02578661 2140.747 0.0540
+DietOmnivore      0.58362023  0.007524820  1.14551163 2000.000 0.0510
+DietHerbivore     0.56581392 -0.082479221  1.23005410 1791.546 0.0620
+GutRegionMidgut   0.05907415 -0.005192078  0.13370906 2000.000 0.0960
+GutRegionHindgut  0.20580319  0.138252445  0.27476698 2000.000 0.0005
+lambda mean 0.287  95% CI 0.009 to 0.877
+variance means  phylo 0.143  species 0.040  individual 0.030  units 0.017
+ESS VCV: phylo=2000, Species=2000, Individual=2000, units=2000
+                                         
+           Stationarity start     p-value
+           test         iteration        
+phylo      passed         1       0.0927 
+Species    passed         1       0.7436 
+Individual passed       201       0.4169 
+units      passed         1       0.9234 
+                                     
+           Halfwidth Mean   Halfwidth
+           test                      
+phylo      failed    0.1433 0.074545 
+Species    failed    0.0398 0.004754 
+Individual passed    0.0301 0.000584 
+units      passed    0.0167 0.000157 
+
+[FULL] MCMCglmm MDS2
+                   post.mean    l-95% CI  u-95% CI eff.samp pMCMC
+(Intercept)      -0.02314269 -0.44740166 0.3441272 2131.849 0.861
+DietOmnivore     -0.06774952 -0.57815098 0.4322233 2000.000 0.714
+DietHerbivore    -0.24470296 -0.84349060 0.3256095 1770.823 0.288
+GutRegionMidgut   0.15701626  0.05445286 0.2648750 2000.000 0.004
+GutRegionHindgut  0.14343816  0.03672955 0.2461081 2000.000 0.008
+lambda mean 0.194  95% CI 0.007 to 0.764
+variance means  phylo 0.097  species 0.030  individual 0.038  units 0.040
+ESS VCV: phylo=2000, Species=2000, Individual=2000, units=2000
+                                         
+           Stationarity start     p-value
+           test         iteration        
+phylo      passed       1         0.127  
+Species    passed       1         0.823  
+Individual passed       1         0.108  
+units      passed       1         0.968  
+                                     
+           Halfwidth Mean   Halfwidth
+           test                      
+phylo      failed    0.0968 0.046519 
+Species    failed    0.0305 0.004036 
+Individual passed    0.0382 0.000804 
+units      passed    0.0397 0.000378 
+
+[FULL] E-PGLS Shannon (lambda fixed at 1)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Generalized Least-Squares (via OLS projection) 
+Sums of Squares and Cross-products: Type Within-subject II 
+Effect sizes (Z) based on F distributions
+
+          Df     SS      MS     Rsq      F       Z Pr(>F)
+Diet       2  0.027 0.01369 0.00034 0.0134 -2.0013  0.977
+GutRegion  2  5.172 2.58623 0.06494 2.5360  1.2645  0.106
+Residuals 73 74.447 1.01982 0.93471                      
+Total     77 79.646                                      
+
+Call: extended.pgls(f1 = shannon ~ Diet + GutRegion, phy = phy, species = "Species",  
+    iter = 999, data = d, lambda = 1)
+[FULL] E-PGLS Chao1 (lambda fixed at 1)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Generalized Least-Squares (via OLS projection) 
+Sums of Squares and Cross-products: Type Within-subject II 
+Effect sizes (Z) based on F distributions
+
+          Df      SS    MS     Rsq      F       Z Pr(>F)   
+Diet       2     886   443 0.00060 0.0251 -1.9682  0.976   
+GutRegion  2  196360 98180 0.13197 5.5531  2.2725  0.009 **
+Residuals 73 1290660 17680 0.86743                         
+Total     77 1487907                                       
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call: extended.pgls(f1 = chao1 ~ Diet + GutRegion, phy = phy, species = "Species",  
+    iter = 999, data = d, lambda = 1)
+[FULL] E-PGLS beta MANOVA Wilks (lambda fixed at 1)
+
+Linear Model fit with lm.rrpp
+
+Number of observations: 78
+Number of dependent variables: 2
+Data space dimensions: 2
+Residual covariance matrix rank: 2
+Sums of Squares and Cross-products: Type Within-subject II
+Number of permutations: 1000 
+
+           Df Rand      Wilks     Z         Pr(<Wilks)
+Diet        2 Residuals 0.9984129 -2.557182 0.993     
+GutRegion   2 Residuals 0.7921076  2.615909 0.008     
+Full.Model  4 Residuals 0.7910111  1.543237 0.063     
+Residuals  73                                         
+
+
+######## NO_KUHLIA ########
+Tree tips: Hephaestus_carbo, Leiopotherapon_unicolor, Hephaestus_fuliginosus, Hephaestus_tulliensis, Scortum_parviceps
+                                        Species      Diet n_samples n_fish
+Hephaestus_carbo               Hephaestus_carbo Carnivore         9      3
+Hephaestus_fuliginosus   Hephaestus_fuliginosus  Omnivore        15      5
+Hephaestus_tulliensis     Hephaestus_tulliensis  Omnivore        15      5
+Leiopotherapon_unicolor Leiopotherapon_unicolor Carnivore         9      3
+Scortum_parviceps             Scortum_parviceps Herbivore        15      5
+                        shannon_mean shannon_min shannon_max chao_mean chao_min
+Hephaestus_carbo            3.920497    2.926216    5.163473  143.4645  70.5000
+Hephaestus_fuliginosus      5.080179    4.469788    5.486691  345.3262 161.3333
+Hephaestus_tulliensis       4.987424    3.889445    5.483253  289.2686 132.2727
+Leiopotherapon_unicolor     4.340470    3.153804    4.920358  145.4545  47.0000
+Scortum_parviceps           4.724590    3.980043    6.082050  294.1590 173.0000
+                        chao_max
+Hephaestus_carbo        222.0000
+Hephaestus_fuliginosus  504.7742
+Hephaestus_tulliensis   418.2000
+Leiopotherapon_unicolor 248.0909
+Scortum_parviceps       567.0278
+               Diet n_samples n_fish shannon_mean shannon_min shannon_max
+Carnivore Carnivore        18      6     4.130484    2.926216    5.163473
+Omnivore   Omnivore        30     10     5.033801    3.889445    5.486691
+Herbivore Herbivore        15      5     4.724590    3.980043    6.082050
+          chao_mean
+Carnivore  144.4595
+Omnivore   317.2974
+Herbivore  294.1590
+NMDS stress 0.170  convergent 1
+
+[NO_KUHLIA] uncorrected ANOVA shannon
+Analysis of Variance Table
+
+Response: shannon
+          Df  Sum Sq Mean Sq F value    Pr(>F)    
+Diet       2  9.1898  4.5949 15.9742 3.242e-06 ***
+GutRegion  2  2.3379  1.1689  4.0638   0.02249 *  
+Species    2  0.8582  0.4291  1.4918   0.23377    
+Residuals 56 16.1081  0.2876                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[NO_KUHLIA] uncorrected Tukey shannon ~ Diet
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reformulate("Diet", response), data = meta)
+
+$Diet
+                          diff        lwr      upr     p adj
+Omnivore-Carnivore   0.9033177  0.4969058 1.309730 0.0000044
+Herbivore-Carnivore  0.5941068  0.1175466 1.070667 0.0109287
+Herbivore-Omnivore  -0.3092109 -0.7402758 0.121854 0.2047374
+
+[NO_KUHLIA] uncorrected Tukey shannon ~ GutRegion
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reformulate("GutRegion", response), data = meta)
+
+$GutRegion
+                      diff        lwr        upr     p adj
+Midgut-Foregut  -0.4657225 -0.9553985 0.02395347 0.0655693
+Hindgut-Foregut -0.2985684 -0.7882443 0.19110759 0.3147384
+Hindgut-Midgut   0.1671541 -0.3225218 0.65683010 0.6919577
+
+
+[NO_KUHLIA] uncorrected ANOVA chao1
+Analysis of Variance Table
+
+Response: chao1
+          Df Sum Sq Mean Sq F value    Pr(>F)    
+Diet       2 355920  177960 25.4507 1.373e-08 ***
+GutRegion  2  85633   42816  6.1233  0.003935 ** 
+Species    2  23586   11793  1.6866  0.194420    
+Residuals 56 391571    6992                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[NO_KUHLIA] uncorrected Tukey chao1 ~ Diet
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reformulate("Diet", response), data = meta)
+
+$Diet
+                         diff       lwr      upr     p adj
+Omnivore-Carnivore  172.83785 107.37896 238.2967 0.0000001
+Herbivore-Carnivore 149.69941  72.94205 226.4568 0.0000483
+Herbivore-Omnivore  -23.13844 -92.56808  46.2912 0.7039114
+
+[NO_KUHLIA] uncorrected Tukey chao1 ~ GutRegion
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reformulate("GutRegion", response), data = meta)
+
+$GutRegion
+                     diff         lwr       upr     p adj
+Midgut-Foregut  -36.75339 -120.829303  47.32253 0.5482603
+Hindgut-Foregut  53.06210  -31.013815 137.13802 0.2903901
+Hindgut-Midgut   89.81549    5.739573 173.89140 0.0336536
+
+
+[NO_KUHLIA] LMM shannon ~ Diet + GutRegion + (1 | Individual)
+Type II Analysis of Variance Table with Kenward-Roger's method
+          Sum Sq Mean Sq NumDF DenDF F value   Pr(>F)   
+Diet      3.6572  1.8286     2    18  9.1860 0.001781 **
+GutRegion 2.3379  1.1689     2    40  5.8721 0.005807 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: form
+   Data: meta
+Control: lmerControl(optimizer = "bobyqa")
+
+REML criterion at convergence: 101.6
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-2.93269 -0.48240  0.01768  0.51089  2.17805 
+
+Random effects:
+ Groups     Name        Variance Std.Dev.
+ Individual (Intercept) 0.1004   0.3168  
+ Residual               0.1991   0.4462  
+Number of obs: 63, groups:  Individual, 21
+
+Fixed effects:
+                 Estimate Std. Error      df t value Pr(>|t|)    
+(Intercept)        4.3852     0.1847 26.5009  23.744  < 2e-16 ***
+DietOmnivore       0.9033     0.2109 18.0000   4.284 0.000447 ***
+DietHerbivore      0.5941     0.2473 18.0000   2.403 0.027270 *  
+GutRegionMidgut   -0.4657     0.1377 40.0000  -3.382 0.001618 ** 
+GutRegionHindgut  -0.2986     0.1377 40.0000  -2.168 0.036133 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) DtOmnv DtHrbv GtRgnM
+DietOmnivor -0.714                     
+DietHerbivr -0.609  0.533              
+GutRegnMdgt -0.373  0.000  0.000       
+GutRgnHndgt -0.373  0.000  0.000  0.500
+[NO_KUHLIA] LMM Tukey shannon Diet
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: lmer(formula = form, data = meta, REML = TRUE, control = lmerControl(optimizer = "bobyqa"))
+
+Linear Hypotheses:
+                           Estimate Std. Error z value Pr(>|z|)    
+Omnivore - Carnivore == 0    0.9033     0.2109   4.284   <0.001 ***
+Herbivore - Carnivore == 0   0.5941     0.2473   2.403   0.0427 *  
+Herbivore - Omnivore == 0   -0.3092     0.2237  -1.383   0.3486    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+[NO_KUHLIA] LMM Tukey shannon GutRegion
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: lmer(formula = form, data = meta, REML = TRUE, control = lmerControl(optimizer = "bobyqa"))
+
+Linear Hypotheses:
+                       Estimate Std. Error z value Pr(>|z|)   
+Midgut - Foregut == 0   -0.4657     0.1377  -3.382  0.00207 **
+Hindgut - Foregut == 0  -0.2986     0.1377  -2.168  0.07669 . 
+Hindgut - Midgut == 0    0.1672     0.1377   1.214  0.44485   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+
+[NO_KUHLIA] LMM chao1 ~ Diet + GutRegion + (1 | Individual)
+Type II Analysis of Variance Table with Kenward-Roger's method
+          Sum Sq Mean Sq NumDF DenDF F value    Pr(>F)    
+Diet      104723   52362     2    18  12.761 0.0003541 ***
+GutRegion  85633   42816     2    40  10.435 0.0002256 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: form
+   Data: meta
+Control: lmerControl(optimizer = "bobyqa")
+
+REML criterion at convergence: 683.1
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-1.70333 -0.44280 -0.07583  0.50191  2.44591 
+
+Random effects:
+ Groups     Name        Variance Std.Dev.
+ Individual (Intercept) 3281     57.28   
+ Residual               4103     64.06   
+Number of obs: 63, groups:  Individual, 21
+
+Fixed effects:
+                 Estimate Std. Error     df t value Pr(>|t|)    
+(Intercept)        139.02      30.08  24.25   4.621 0.000106 ***
+DietOmnivore       172.84      35.21  18.00   4.909 0.000113 ***
+DietHerbivore      149.70      41.29  18.00   3.626 0.001932 ** 
+GutRegionMidgut    -36.75      19.77  40.00  -1.859 0.070367 .  
+GutRegionHindgut    53.06      19.77  40.00   2.684 0.010527 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) DtOmnv DtHrbv GtRgnM
+DietOmnivor -0.731                     
+DietHerbivr -0.624  0.533              
+GutRegnMdgt -0.329  0.000  0.000       
+GutRgnHndgt -0.329  0.000  0.000  0.500
+[NO_KUHLIA] LMM Tukey chao1 Diet
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: lmer(formula = form, data = meta, REML = TRUE, control = lmerControl(optimizer = "bobyqa"))
+
+Linear Hypotheses:
+                           Estimate Std. Error z value Pr(>|z|)    
+Omnivore - Carnivore == 0    172.84      35.21   4.909  < 1e-04 ***
+Herbivore - Carnivore == 0   149.70      41.29   3.626 0.000807 ***
+Herbivore - Omnivore == 0    -23.14      37.34  -0.620 0.808577    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+[NO_KUHLIA] LMM Tukey chao1 GutRegion
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: lmer(formula = form, data = meta, REML = TRUE, control = lmerControl(optimizer = "bobyqa"))
+
+Linear Hypotheses:
+                       Estimate Std. Error z value Pr(>|z|)    
+Midgut - Foregut == 0    -36.75      19.77  -1.859   0.1507    
+Hindgut - Foregut == 0    53.06      19.77   2.684   0.0197 *  
+Hindgut - Midgut == 0     89.82      19.77   4.543   <0.001 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+
+[NO_KUHLIA] PERMANOVA uncorrected Diet + GutRegion + Species
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = comm ~ Diet + GutRegion + Species, data = meta, permutations = 999, method = "bray", by = "terms")
+          Df SumOfSqs      R2      F Pr(>F)    
+Diet       2   3.5294 0.17378 6.7515  0.001 ***
+GutRegion  2   0.8194 0.04035 1.5675  0.029 *  
+Species    2   1.3234 0.06516 2.5316  0.001 ***
+Residual  56  14.6375 0.72071                  
+Total     62  20.3098 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[NO_KUHLIA] PERMANOVA gut region, permutations within fish
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Blocks:  meta$Individual 
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = comm ~ GutRegion, data = meta, permutations = how(nperm = 999, blocks = meta$Individual), method = "bray", by = "terms")
+          Df SumOfSqs      R2      F Pr(>F)    
+GutRegion  2   0.8194 0.04035 1.2613  0.001 ***
+Residual  60  19.4904 0.95965                  
+Total     62  20.3098 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[NO_KUHLIA] PERMANOVA diet, whole fish permuted
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Plots: meta$Individual, plot permutation: free
+Permutation: none
+Number of permutations: 999
+
+adonis2(formula = comm ~ Diet, data = meta, permutations = fish_how, method = "bray", by = "terms")
+         Df SumOfSqs      R2    F Pr(>F)    
+Diet      2   3.5294 0.17378 6.31  0.001 ***
+Residual 60  16.7803 0.82622                
+Total    62  20.3098 1.00000                
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[NO_KUHLIA] PERMANOVA species, whole fish permuted
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Plots: meta$Individual, plot permutation: free
+Permutation: none
+Number of permutations: 999
+
+adonis2(formula = comm ~ Species, data = meta, permutations = fish_how, method = "bray", by = "terms")
+         Df SumOfSqs      R2      F Pr(>F)    
+Species   4   4.8529 0.23894 4.5524  0.001 ***
+Residual 58  15.4569 0.76106                  
+Total    62  20.3098 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+[NO_KUHLIA] Pagel lambda shannon = 1.278  logL -1.672  logL0 -2.875  P = 0.121
+[NO_KUHLIA] AIC shannon (species means, n = 5)
+  model df       AIC     AICc weight_AIC  weight_AICc
+1   ols  2  9.750800 15.75080 0.23869836 2.616737e-01
+2    bm  2  7.676256 13.67626 0.67348942 7.383145e-01
+3    ou  3 11.750800 35.75080 0.08781222 1.187997e-05
+
+[NO_KUHLIA] Pagel lambda chao1 = 1.525  logL -25.844  logL0 -29.204  P = 0.010
+[NO_KUHLIA] AIC chao1 (species means, n = 5)
+  model df      AIC     AICc weight_AIC  weight_AICc
+1   ols  2 62.40741 68.40741 0.18307176 1.962899e-01
+2    bm  2 59.58814 65.58814 0.74957990 8.037012e-01
+3    ou  3 64.40741 88.40741 0.06734834 8.911549e-06
+
+[NO_KUHLIA] Pagel lambda MDS1 = 1.507  logL -1.126  logL0 -4.601  P = 0.008
+[NO_KUHLIA] AIC MDS1 (species means, n = 5)
+  model df      AIC     AICc weight_AIC  weight_AICc
+1   ols  2 13.20128 19.20128 0.15246714 1.615259e-01
+2    bm  2  9.90746 15.90746 0.79144334 8.384667e-01
+3    ou  3 15.20128 39.20128 0.05608953 7.333266e-06
+
+[NO_KUHLIA] Pagel lambda MDS2 = 0.000  logL -0.873  logL0 -0.873  P = 1.000
+[NO_KUHLIA] AIC MDS2 (species means, n = 5)
+  model df      AIC     AICc weight_AIC  weight_AICc
+1   ols  2 5.745820 11.74582  0.6469319 8.489514e-01
+2    bm  2 9.199131 15.19913  0.1150752 1.510101e-01
+3    ou  3 7.745820 31.74582  0.2379929 3.854233e-05
+
+[NO_KUHLIA] MCMCglmm shannon
+                  post.mean   l-95% CI     u-95% CI eff.samp  pMCMC
+(Intercept)       4.3693880  3.4291694  5.474133513 2000.000 0.0050
+DietOmnivore      0.9273052 -0.7013591  2.428807618 2000.000 0.1120
+DietHerbivore     0.5639630 -1.0430096  2.310351538 2000.000 0.2610
+GutRegionMidgut  -0.4657455 -0.7414978 -0.178063160 2000.000 0.0005
+GutRegionHindgut -0.2950259 -0.5848686 -0.007026278 2140.951 0.0460
+lambda mean 0.167  95% CI 0.002 to 0.836
+variance means  phylo 0.383  species 0.419  individual 0.094  units 0.223
+ESS VCV: phylo=2000, Species=2000, Individual=1863, units=2000
+                                         
+           Stationarity start     p-value
+           test         iteration        
+phylo      passed         1       0.378  
+Species    passed       601       0.464  
+Individual passed         1       0.843  
+units      passed         1       0.626  
+                                     
+           Halfwidth Mean   Halfwidth
+           test                      
+phylo      failed    0.3833 0.10840  
+Species    failed    0.2315 0.06831  
+Individual passed    0.0938 0.00322  
+units      passed    0.2228 0.00240  
+
+[NO_KUHLIA] MCMCglmm chao1
+                 post.mean   l-95% CI   u-95% CI eff.samp pMCMC
+(Intercept)      139.32265  59.210865 227.860757 2135.649 0.019
+DietOmnivore     173.40545  56.230938 284.207556 2000.000 0.024
+DietHerbivore    147.81460  -3.787358 273.342659 2000.000 0.052
+GutRegionMidgut  -36.75504 -77.164254   4.068881 2000.000 0.072
+GutRegionHindgut  53.57134  11.064570  95.198729 2145.107 0.022
+lambda mean 0.059  95% CI 0.000 to 0.610
+variance means  phylo 2396.275  species 1105.961  individual 3286.091  units 4585.378
+ESS VCV: phylo=1716, Species=2000, Individual=1126, units=664
+                                         
+           Stationarity start     p-value
+           test         iteration        
+phylo      passed       1         0.561  
+Species    passed       1         0.671  
+Individual passed       1         0.404  
+units      passed       1         0.754  
+                                   
+           Halfwidth Mean Halfwidth
+           test                    
+phylo      failed    2396 1052.5   
+Species    failed    1106  304.4   
+Individual passed    3286  117.9   
+units      passed    4585   94.9   
+
+[NO_KUHLIA] MCMCglmm MDS1
+                  post.mean    l-95% CI   u-95% CI eff.samp  pMCMC
+(Intercept)      -1.0279730 -2.10146821 -0.1143893 2000.000 0.0450
+DietOmnivore      1.2342842 -0.24213020  2.6604232 2000.000 0.0680
+DietHerbivore     1.1712373 -0.60945174  2.8162771 2000.000 0.0990
+GutRegionMidgut   0.1057092 -0.02897417  0.2451126 2000.000 0.1240
+GutRegionHindgut  0.3528861  0.19784320  0.4810024 2134.399 0.0005
+lambda mean 0.265  95% CI 0.003 to 0.931
+variance means  phylo 0.406  species 0.352  individual 0.064  units 0.052
+ESS VCV: phylo=2000, Species=2000, Individual=2000, units=2000
+                                         
+           Stationarity start     p-value
+           test         iteration        
+phylo      passed       1         0.754  
+Species    passed       1         0.370  
+Individual passed       1         0.845  
+units      passed       1         0.501  
+                                     
+           Halfwidth Mean   Halfwidth
+           test                      
+phylo      failed    0.4065 0.10229  
+Species    failed    0.3519 0.16629  
+Individual passed    0.0643 0.00139  
+units      passed    0.0522 0.00055  
+
+[NO_KUHLIA] MCMCglmm MDS2
+                   post.mean   l-95% CI   u-95% CI eff.samp pMCMC
+(Intercept)       0.00411890 -1.0172645 0.94887699 2000.000 0.946
+DietOmnivore     -0.09648966 -1.5037616 1.49299849 2000.000 0.742
+DietHerbivore     0.53928010 -1.0392080 2.24934979 2000.000 0.262
+GutRegionMidgut  -0.15429763 -0.3411162 0.03732860 2000.000 0.098
+GutRegionHindgut -0.13456650 -0.3416541 0.04527087 2147.753 0.163
+lambda mean 0.197  95% CI 0.002 to 0.877
+variance means  phylo 0.375  species 0.414  individual 0.119  units 0.099
+ESS VCV: phylo=2000, Species=2000, Individual=2000, units=2000
+                                         
+           Stationarity start     p-value
+           test         iteration        
+phylo      passed         1       0.401  
+Species    passed       601       0.573  
+Individual passed         1       0.474  
+units      passed         1       0.329  
+                                     
+           Halfwidth Mean   Halfwidth
+           test                      
+phylo      failed    0.3750 0.10341  
+Species    failed    0.2276 0.06091  
+Individual passed    0.1193 0.00269  
+units      passed    0.0989 0.00105  
+
+[NO_KUHLIA] E-PGLS Shannon (lambda fixed at 1)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Generalized Least-Squares (via OLS projection) 
+Sums of Squares and Cross-products: Type Within-subject II 
+Effect sizes (Z) based on F distributions
+
+          Df      SS     MS     Rsq      F       Z Pr(>F)  
+Diet       2   0.025 0.0126 0.00024 0.0077 -2.3145  0.987  
+GutRegion  2  11.796 5.8980 0.11090 3.6184  1.6901  0.041 *
+Residuals 58  94.540 1.6300 0.88886                        
+Total     62 106.362                                       
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call: extended.pgls(f1 = shannon ~ Diet + GutRegion, phy = phy, species = "Species",  
+    iter = 999, data = d, lambda = 1)
+[NO_KUHLIA] E-PGLS Chao1 (lambda fixed at 1)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Generalized Least-Squares (via OLS projection) 
+Sums of Squares and Cross-products: Type Within-subject II 
+Effect sizes (Z) based on F distributions
+
+          Df      SS     MS     Rsq      F       Z Pr(>F)   
+Diet       2     820    410 0.00033 0.0116 -2.2009  0.985   
+GutRegion  2  415636 207818 0.16881 5.8922  2.6024  0.004 **
+Residuals 58 2045671  35270 0.83086                         
+Total     62 2462127                                        
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call: extended.pgls(f1 = chao1 ~ Diet + GutRegion, phy = phy, species = "Species",  
+    iter = 999, data = d, lambda = 1)
+[NO_KUHLIA] E-PGLS beta MANOVA Wilks (lambda fixed at 1)
+
+Linear Model fit with lm.rrpp
+
+Number of observations: 63
+Number of dependent variables: 2
+Data space dimensions: 2
+Residual covariance matrix rank: 2
+Sums of Squares and Cross-products: Type Within-subject II
+Number of permutations: 1000 
+
+           Df Rand      Wilks     Z         Pr(<Wilks)
+Diet        2 Residuals 0.9981580 -2.531914 0.994     
+GutRegion   2 Residuals 0.8021614  2.120642 0.017     
+Full.Model  4 Residuals 0.8008697  1.064328 0.148     
+Residuals  58                                         
+
+Finished 2026-12-06 20:09:27
+Results: /Users/michelle/Documents/Betancur Lab SIO/Manuscript December 2026/revision_output/RESULTS.txt

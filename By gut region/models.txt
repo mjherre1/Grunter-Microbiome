@@ -1,0 +1,56 @@
+```{r Getting one value for each Species for shannons alpha diversity}
+library(dplyr)
+library(ape)
+library(nlme)
+library(geiger)  # o
+# Compute mean Shannon diversity per Species
+species_mean_shannon <- aggregate(
+  merged_alpha$`diversity(rared_OTU, index = "shannon")`,
+  by = list(Species = merged_alpha$Species),
+  FUN = mean
+)
+
+# Rename the column for clarity
+colnames(species_mean_shannon)[2] <- "mean_shannon"
+
+# View results
+species_mean_shannon
+
+# Create correlation structure with lambda = 0
+bm_lambda0 <- corPagel(value = 0, phy = tree.pruned, fixed = TRUE)
+
+# Fit OLS via gls
+ols_gls <- gls(mean_shannon ~ 1,  # or + Diet if you want
+               data = species_mean_shannon,
+               correlation = bm_lambda0,
+               method = "ML")
+
+summary(ols_gls)
+
+# Ensure rownames of species_mean_shannon match tip labels
+rownames(species_mean_shannon) <- species_mean_shannon$Species
+
+# Brownian motion correlation structure
+bm_cor <- corBrownian(phy = tree.pruned)
+ou_cor <- corMartins(1, phy = tree.pruned)  # OU model, alpha = 1 is starting guess
+
+pgls_bm <- gls(
+  mean_shannon ~ 1,  # or ~ Diet if you include Diet
+  correlation = bm_cor,
+  data = species_mean_shannon,
+  method = "ML"  # maximum likelihood
+)
+summary(pgls_bm)
+
+pgls_ou <- gls(
+  mean_shannon ~ 1,  # same here, can include Diet
+  correlation = ou_cor,
+  data = species_mean_shannon,
+  method = "ML"
+)
+summary(pgls_ou)
+
+AIC(ols_gls, pgls_bm, pgls_ou)  # compare model fits
+
+
+```

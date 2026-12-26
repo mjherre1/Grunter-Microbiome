@@ -1,0 +1,100 @@
+---
+title: "Venn Diagram LU"
+author: "MJH"
+date: "2025-10-16"
+output: html_document
+---
+```{r load library, echo=FALSE}
+
+library(readxl)
+library(vegan)
+library(ggplot2)
+library(utils)
+library(biomformat)
+library(phyloseq)
+library(EcolUtils)
+library(tidyverse)
+library(magrittr)
+library(ggrepel)
+library(broom)
+library(devtools)
+library(scales)
+library(dplyr)
+library(ggVennDiagram)
+
+```
+```{r import files, echo=FALSE}
+
+unzip(zipfile = "Leiopotherapon_unicolor-foregut-filtered-table.qza")
+```
+
+
+```{r import files, echo=FALSE}
+my_biom <- read_hdf5_biom("./Leiopotherapon_unicolor-foregut-filtered-table/data/feature-table.biom")
+write_biom(my_biom, "formatted_my_biom")
+my_biom <- read_biom("formatted_my_biom")
+#as tab separated file
+OTU_table <- as.data.frame(as.matrix(biom_data(my_biom)))
+write.table(OTU_table, file = "Leiopotherapon_unicolor-foregut-filtered-table.tsv", quote=FALSE, sep='\t', col.names = NA)
+```
+
+
+```{r import files, echo=FALSE}
+
+unzip(zipfile = "Leiopotherapon_unicolor-Midgut-filtered-table.qza")
+```
+
+
+```{r import files, echo=FALSE}
+my_biom <- read_hdf5_biom("./Leiopotherapon_unicolor-Midgut-filtered-table/data/feature-table.biom")
+write_biom(my_biom, "formatted_my_biom")
+my_biom <- read_biom("formatted_my_biom")
+#as tab separated file
+OTU_table <- as.data.frame(as.matrix(biom_data(my_biom)))
+write.table(OTU_table, file = "Leiopotherapon_unicolor-Midgut-filtered-table.tsv", quote=FALSE, sep='\t', col.names = NA)
+```
+
+```{r import files, echo=FALSE}
+
+unzip(zipfile = "Leiopotherapon_unicolor-Hindgut-filtered-table.qza")
+```
+
+
+```{r import files, echo=FALSE}
+my_biom <- read_hdf5_biom("./Leiopotherapon_unicolor-Hindgut-filtered-table/data/feature-table.biom")
+write_biom(my_biom, "formatted_my_biom")
+my_biom <- read_biom("formatted_my_biom")
+#as tab separated file
+OTU_table <- as.data.frame(as.matrix(biom_data(my_biom)))
+write.table(OTU_table, file = "Leiopotherapon_unicolor-Hindgut-filtered-table.tsv", quote=FALSE, sep='\t', col.names = NA)
+```
+
+```{r venn diagram of hindgut, larval broodball, T0MaternalBB}
+# Read the Excel file
+data <- read_excel("list_LU_all_regions.xlsx")
+
+# Extract column names for labeling
+list_names <- colnames(data)
+
+# Convert each column into a list, removing NAs
+venn_data <- lapply(data, function(x) na.omit(x))
+
+# Create the Venn diagram with a color-blind-friendly palette
+ggVennDiagram(venn_data, label_alpha = 0) + 
+  scale_fill_gradient(low = "#E69F00", high = "#009E73") +  # Okabe-Ito colors
+  theme_void() +  # Removes axes, gridlines, and background
+  theme(legend.position = "none", 
+        plot.title = element_text(hjust = 0.5), 
+        panel.background = element_rect(fill = "white", colour = NA),  # White background for the plot area
+        plot.background = element_rect(fill = "white", colour = NA)) +  # Center the title
+  coord_fixed() +  # Fixes the aspect ratio to make the circles spherical
+  ggtitle("Shared ASVs for Leiopotherapon unicolor")  # Add your title here
+
+
+#To save the plot onto folder
+
+ggsave(filename="Shared ASVs for Leiopotherapon unicolor Venn Diagram.png") 
+
+
+
+```

@@ -1,0 +1,1081 @@
+---
+title: "grunter_workflow_foregut"
+output: html_document
+---
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+```{r load library, echo=FALSE}
+#MJH edit Aug 2025
+
+####### WORKFLOW IN R ########
+
+############### Importing data & filtering #################
+library(readxl)
+library(vegan)
+library(ggplot2)
+library(utils)
+library(biomformat)
+library(phyloseq)
+library(EcolUtils)
+library(tidyverse)
+library(magrittr)
+library(ggrepel)
+library(broom)
+library(devtools)
+library(pairwiseAdonis)
+library(indicspecies)
+library(ape)
+library(geomorph)
+```
+```{r import files, echo=FALSE}
+#Set your working directory to folder of choice that contains metadata files and .qza files from qiime2
+#run getwd() to see what folder you are currently in or set the path in "Files"on bottom right quadrant
+
+#import metadata
+metadata_txt <- read_excel("metadata_grunter.xlsx")
+
+#By default, qiime2 zips your data, along with provenance info, into a .qza or .qzv file.
+#Only need to unzip once. Thus, add a hashtag to these lines after finished. Rename the folder in your computer
+#unzip(zipfile = "foregut-filtered-table.qza")
+
+#Only need to unzip once. Rename the folder in your computer
+#unzip(zipfile = "taxonomy.qza")
+
+#Check for these files in the 'files' tab. Rename them unzip_intestine_table, unzip_intestine_table, unzip_taxonomy
+```
+
+
+```{r import files, echo=FALSE}
+#Now we will import our OTU table by specifying the location of the .biom file, which was obtained from unzipping the table.qza files.
+#The OTU table contains the sequence IDs of each OTU and their frequency across your samples.
+my_biom <- read_hdf5_biom("./foregut-filtered-table/data/feature-table.biom")
+write_biom(my_biom, "formatted_my_biom")
+my_biom <- read_biom("formatted_my_biom")
+#as tab separated file
+OTU_table <- as.data.frame(as.matrix(biom_data(my_biom)))
+#write.table(OTU_table, file = "OTU_table_hindgut_filter.tsv", quote=FALSE, sep='\t', col.names = NA)
+
+#Next let's import taxonomy. Taxonomy should come from the unzipped taxonomy.qza file.
+#The taxonomy contains the taxa assigned to the OTU sequence ID.
+
+OTU_taxonomy <- read.delim("./taxonomy/data/taxonomy.tsv", row.names=1)
+```
+
+```{r merge taxonomy and metadata, echo=FALSE}
+#We must merge taxonomy to ESV IDs to filter out unwanted sequence IDs.
+OTU_table_plus_taxonomy <- as.data.frame(merge(OTU_taxonomy, 
+                                               OTU_table, by.x = "row.names", by.y = "row.names"))
+
+write.table(OTU_table_plus_taxonomy, file = "OTU_table_plus_taxonomy.tsv", quote=FALSE, sep='\t', col.names = NA)
+
+#First, filter out mock community standards by name.
+#Mock names modifiable in quotes. Multiple mocks = c("Mock1", "Mock2")
+
+OTU_no_mock <- OTU_table_plus_taxonomy[,!(names(OTU_table_plus_taxonomy) %in% c("Mock"))]
+
+#If no mocks, comment out this line by typing '#' in front of it, 
+#and replace OTU_no_mock with OTU_table in the next line/step.
+
+#Filters all rows that contain "unassigned" in their taxonomy.
+#You may not want to do this step if you have a lot of unassigned ESVs.
+
+OTU_table_no_unassigned <- OTU_no_mock[!grepl("Unassigned", 
+                                              OTU_no_mock$`Taxon`),]
+
+#To filter out chloroplasts, mitochondria, or other undersirable taxa by name:
+#Within the quotes should be what you wish to filter.
+
+OTU_table_no_mito <- OTU_table_no_unassigned[!grepl("Mitochondria",
+                                                      OTU_table_no_unassigned$`Taxon`),]
+
+OTU_table_no_chloro <- OTU_table_no_mito[!grepl("Chloroplast",
+                                                      OTU_table_no_mito$`Taxon`),]
+
+#To filter out the OTUs that do not have classification past the phylum level.d__bacteria is equivalent to k__bacteria
+#Remove comment character "#" if you wish to use.
+
+#There are some Archaea so that is why obs. decrease with this command. Move forward with those features
+
+OTU_table_all_phyla <- OTU_table_no_chloro[grepl("d__Bacteria;", 
+                                                 OTU_table_no_chloro$`Taxon`),]
+row.names(OTU_table_all_phyla) <- OTU_table_all_phyla$Row.names
+
+#Removes taxonomy from the last column again so that it can be used for calculations.
+#Make sure you change the next line to use the proper OTU table.
+
+OTU_clean <- as.data.frame(t(OTU_table_all_phyla[,4:ncol(OTU_table_all_phyla)]))
+
+
+###Merges the metadata with the OTU table. Might have to change by.x or by.y parameters to match sample 
+##IDs
+
+row.names(metadata_txt) <- metadata_txt$sampleid
+
+# Check if row names exist and are the same in both data frames
+all(rownames(metadata_txt) %in% rownames(OTU_clean))
+
+# Subset metadata_txt to include only rows that are also in OTU_clean
+metadata_txt <- metadata_txt[rownames(metadata_txt) %in% rownames(OTU_clean), ]
+
+row.names(metadata_txt) <- metadata_txt$sampleid
+
+# Convert row names to a column for merging
+OTU_clean$sampleid <- rownames(OTU_clean)
+
+# Merge the two data frames by the 'sampleid' column
+merged_OTU_metadata <- merge(metadata_txt, OTU_clean, by = "sampleid")
+
+# If you want to remove the 'sampleid' column after merging and set it back as row names
+rownames(merged_OTU_metadata) <- merged_OTU_metadata$sampleid
+#if i want to get rid of the sampleid column
+OTU_clean$sampleid <- NULL
+
+
+
+
+```
+
+```{r rarefaction}
+############### Rarefying ##############
+#First, the data must be rarefied, which is the number of sequence reads that all samples will be 
+#normalized to.
+#You want to choose a rarefaction depth in which you minimize the number of samples lost, while 
+#maximizing diversity.
+#This command will help inform us of the read distribution across each sample.
+
+sort(rowSums(OTU_clean))
+barplot(sort(rowSums(OTU_clean)), ylim = c(0, max(rowSums(OTU_clean))), 
+        xlim = c(0, NROW(OTU_clean)), col = "Blue", ylab = "Read Depth", xlab = "Sample") 
+rarecurve(OTU_clean, step = 1000, label = FALSE)
+axis(side = 1, at = seq(0, 100000, by=2000))
+
+#Performing the actual rarefaction, be sure to change the 'Rd' to the proper rarefaction depth. 
+#Should be >= 1000 at least.
+
+#foregut:6800
+
+Rd <- 6800
+rared_OTU <- as.data.frame((rrarefy.perm(OTU_clean, sample = Rd, n = 100, round.out = T)))
+
+#This only keeps the samples that meet the rarefaction cutoff.
+#rared_OTU <- as.data.frame(rared_OTU[rowSums(rared_OTU) >= Rd-(Rd*.1), colSums(rared_OTU) >= 1])
+
+#Saves filtered & rarefied OTU table.
+#write.table(t(rared_OTU), file = "OTU_filtered_plus_rarefied_no.tsv", quote=FALSE, sep='\t', col.names = NA)
+
+
+
+```
+```{r alpha diversity}
+############### Alpha diversity ##############
+#Alpha diversity is a measure of Location richness within an environment.
+
+#Shannon diversity is a method of alpha-diversity.
+shannon <- as.data.frame(diversity(rared_OTU, index = "shannon"))
+
+#Merge with metadata to create a plot.
+
+shannon$sampleid <- rownames(shannon)
+
+# Merge the two data frames by the 'sampleid' column
+merged_alpha <- merge(shannon, metadata_txt, by = "sampleid")
+
+# If you want to remove the 'sampleid' column after merging and set it back as row names
+rownames(merged_alpha) <- merged_alpha$sampleid
+#if i want to get rid of the sampleid column
+shannon$sampleid <- NULL
+
+
+#Test significance in alpha diversity
+
+Diet <- as.factor(merged_alpha$Diet)
+Location <- as.factor(merged_alpha$Location)
+Species <- as.factor(merged_alpha$Species)
+# Compute the analysis of variance
+# Summary of the analysis
+aov <- aov(formula = merged_alpha$`diversity(rared_OTU, index = "shannon")` ~ Diet * Species)
+summary(aov)
+#cant do interaction because of singularities
+
+aov <- aov(formula = merged_alpha$`diversity(rared_OTU, index = "shannon")` ~ Diet+Species)
+summary(aov)
+
+
+#Test significance among group means. Note the p-values.
+#Change factor_X to metadata category of interest.
+
+TukeyHSD(aov(formula = merged_alpha$`diversity(rared_OTU, index = "shannon")` ~ Diet+Species))
+
+TukeyHSD(aov(formula = merged_alpha$`diversity(rared_OTU, index = "shannon")` ~ Diet))
+```
+
+
+```{r plotting alpha diversity}
+#Plotting alpha diversity:
+#Change '$<factor>' to categorical metadata factor you wish to plot. Change P and F value. 
+Species_Diet <- as.factor(merged_alpha$Species_Diet)
+
+#plot. use scale_fill_manual to change colors of box plots
+ggplot(data = merged_alpha) +
+  aes(x = Species_Diet, y = merged_alpha$`diversity(rared_OTU, index = "shannon")`, 
+      fill = Species_Diet) +
+  geom_boxplot(color="black", outlier.shape = NA, lwd = 1) +
+  labs(title = 'Shannon alpha-diversity', subtitle = bquote('Diet: P = 0.00556,'~F[2.20]~'= 6.81. Species: P = 0.95,'~F[3.20]~'= 0.115'), 
+       x = 'Diet and Species', y = 'Shannon index', fill = 'Species_Diet') + scale_fill_manual(values=c('tomato','plum3','plum3','tomato','tomato','steelblue'))+ scale_x_discrete(name ="Species_Diet", 
+                   limits=c("Kuhlia_rupestris_Carnivore", "Hephaestus_carbo_Carnivore", "Leiopotherapon_unicolor_Carnivore", "Hephaestus_fuliginosus_Omnivore", "Hephaestus_tulliensis_Omnivore","Scortum_parviceps_Herbivore"))+ theme_classic(base_size = 14, base_line_size = 1)+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  #add for removing legend
+  #theme(legend.position = "none") +
+  geom_jitter(size=2.5)
+
+#ggsave(filename="Shannon_Alpha_diversity_foregut.png") 
+#ggsave(filename="Shannon_Alpha_diversity_foregut_no_legend.png", width=10, height=7)
+
+```
+
+```{r alpha diversity chao1 for species richness}
+#this outputs a dataframe with four metrics:S.obs: This is the observed species richness, which simply counts the number of distinct OTUs (or species) present in the sample without any adjustments for rare species. It's a straightforward measure of richness.
+#S.chao1: This is the Chao1 richness estimate, which is an estimate of the total number of species in the community, adjusted to account for rare species (those observed only a few times). It is particularly useful when you have many singletons (species observed only once).
+#se.chao1: This is the standard error of the Chao1 estimate. It gives you an idea of the variability or uncertainty of the Chao1 richness estimate.
+#S.ACE: This is the ACE (Abundance-based Coverage Estimator), another richness estimate that also adjusts for rare species, but it tends to be more sensitive to species with low abundances compared to Chao1.
+#se.ACE: This is the standard error of the ACE estimate, indicating the uncertainty of the ACE richness estimate.
+
+#using chao1 index to measure only species richness
+chao_richness_rared_OTU <- as.data.frame(estimateR(rared_OTU)) 
+
+# Transpose the dataframe so that rows are samples and columns are metrics
+chao_richness_rared_OTU_transposed <-  as.data.frame(t(chao_richness_rared_OTU))
+
+# Convert the row names to a column (keeping the sample names)
+chao_richness_rared_OTU_transposed$sampleid <- rownames(chao_richness_rared_OTU_transposed)
+
+# Now extract S.chao1 values
+chao1_values <- chao_richness_rared_OTU_transposed[, c("sampleid", "S.chao1")]
+
+# View the data to ensure it's correct
+head(chao1_values)
+
+
+# Merge the two data frames by the 'sampleid' column
+merged_chao <- merge(chao1_values, metadata_txt, by = "sampleid")
+
+# If you want to remove the 'sampleid' column after merging and set it back as row names
+rownames(merged_chao) <- merged_chao$sampleid
+#if i want to get rid of the sampleid column
+chao1_values$sampleid <- NULL
+#merged_chao$sampleid <- NULL
+
+
+
+#Test significance in alpha diversity
+
+Diet <- as.factor(merged_alpha$Diet)
+#GutRegion <- as.factor(merged_alpha$GutRegion)
+Species <- as.factor(merged_alpha$Species)
+# Compute the analysis of variance
+# Summary of the analysis
+
+# Perform ANOVA for Chao1 richness
+aov_chao <- aov(formula = merged_chao$`S.chao1` ~ Diet * Species)
+summary(aov_chao)
+
+aov_chao <- aov(formula = merged_chao$`S.chao1` ~ Diet + Species)
+summary(aov_chao)
+
+
+
+#Test significance among group means. Note the p-values.
+#Change factor_X to metadata category of interest.
+
+TukeyHSD(aov(formula = merged_chao$`S.chao1` ~ Diet + Species))
+
+TukeyHSD(aov(formula = merged_chao$`S.chao1` ~ Species_Diet))
+
+```
+
+```{r plotting alpha diversity for chao}
+#Plotting alpha diversity:
+#Change '$<factor>' to categorical metadata factor you wish to plot. Change P and F value. 
+Species_Diet <- as.factor(merged_chao$Species_Diet)
+
+#plot. use scale_fill_manual to change colors of box plots
+ggplot(data = merged_chao) +
+  aes(x = Species_Diet, y = merged_chao$`S.chao1`, 
+      fill = Species_Diet) +
+  geom_boxplot(color="black", outlier.shape = NA, lwd = 1) +
+  labs(title = 'Chao1 richness', subtitle = bquote('Diet: P = 0.000314,'~F[2.20]~'= 12.406. Species: P = 0.581,'~F[3.20]~'= 0.668'), 
+       x = 'Diet and Species', y = 'Chao1 richness', fill = 'Species_Diet') + scale_fill_manual(values=c('tomato','plum3','plum3','tomato','tomato','steelblue'))+ scale_x_discrete(name ="Species_Diet", 
+                   limits=c("Kuhlia_rupestris_Carnivore", "Hephaestus_carbo_Carnivore", "Leiopotherapon_unicolor_Carnivore", "Hephaestus_fuliginosus_Omnivore", "Hephaestus_tulliensis_Omnivore","Scortum_parviceps_Herbivore"))+ theme_classic(base_size = 14, base_line_size = 1)+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  #add for removing legend
+  #theme(legend.position = "none") +
+  geom_jitter(size=2.5)
+
+#ggsave(filename="Chao1richness_foregut.png") 
+#ggsave(filename="Chao1richness_foregut_no_legend.png", width=10, height=7)
+```
+```{r beta diversity set up coordinates}
+############### Beta diversity ############
+#Beta diversity measures the change in diversity of Location from one environment to another.
+#This will make our bray cutris distance matrix using the rarfied OTU table automatically.
+#Next, it will run an NMDS, which is a form of ordination and can be used to visualize beta diversity.
+#stress value can be found by clicking on NMDS1 and looking at stress value. the stress value should ideally be less than 0.2
+
+NMDS1 <- metaMDS(rared_OTU, distance = "bray", k = 2)
+
+#This will make the first two columns as the x and y coordinates, so that they may be plotted easily.
+
+coordinates <- data.frame(NMDS1$points[,1:2])
+
+#Lets see how this looks like by actually plotting the data. 
+
+plot(x = coordinates$MDS1, y = coordinates$MDS2)
+
+#To make a more sophisticated plot, we will merge the stress scores with the metadata.
+
+#Merge with metadata to create a plot.
+
+coordinates$sampleid <- rownames(coordinates)
+
+nmds_plus_metadata <- merge(coordinates, metadata_txt, by = "sampleid")
+
+# If you want to remove the 'sampleid' column after merging and set it back as row names
+rownames(nmds_plus_metadata ) <- nmds_plus_metadata $sampleid
+#if i want to get rid of the sampleid column
+coordinates$sampleid <- NULL
+
+
+#Time to make a new plot colored with metadata. Change 'Factor_x' to the metadata factor of interest
+#will choose Location again
+
+Diet <- as.factor(nmds_plus_metadata$Diet)
+
+#Plot
+
+ggplot(data = nmds_plus_metadata) +
+  aes(x = MDS1, y = MDS2, color = Diet)+ 
+  geom_point() +
+  labs(col = "Diet")+geom_polygon()
+
+#This next step merges the metadata and keeps only the samples 
+#that are present in the rarefied OTU table, so that we may run a permanova.
+#Adonis will result in an error if they do not match. Adonis is permanova
+#A permanova is a permutated analysis of variance, or a type of statistical test, useful for large 
+#multivariate analyses. Permonova tests whether distance differs between groups. ANOSIM tests whether distances between groups are greater than within groups. PERMANOVA tests whether distance differ between groups.
+#make sure to change the factor examining
+
+#Merge with metadata to create a plot.
+
+rared_OTU$sampleid <- rownames(rared_OTU)
+
+OTU_plus_metadata <- merge(rared_OTU, metadata_txt, by = "sampleid")
+
+# If you want to remove the 'sampleid' column after merging and set it back as row names
+rownames(OTU_plus_metadata) <- OTU_plus_metadata$sampleid
+#if i want to get rid of the sampleid column
+rared_OTU$sampleid <- NULL
+OTU_plus_metadata$sampleid <- NULL
+
+#OTU_plus_metadata <- merge(rared_OTU, metadata_txt, by.x = "row.names", by.y = "row.names")
+#row.names(OTU_plus_metadata) <- OTU_plus_metadata$Row.names
+#OTU_plus_metadata <- OTU_plus_metadata[,-1]
+
+#adonis2(OTU_plus_metadata[,1:NCOL(rared_OTU)] ~ Diet*GutRegion*Species, permutations = 999, method = "bray")
+
+adonis2(
+  rared_OTU ~ Diet * Species,
+  data = OTU_plus_metadata,
+  permutations = 999,
+  by = "terms"  # <--- this fixes it
+)
+
+adonis2(
+  rared_OTU ~ Diet + Species,
+  data = OTU_plus_metadata,
+  permutations = 999,
+  by = "terms"  # <--- this fixes it
+)
+
+
+#adonis2(OTU_plus_metadata[,1:NCOL(rared_OTU)] ~ as.factor(OTU_plus_metadata$Diet) + as.factor(OTU_plus_metadata$Treatment), data = OTU_plus_metadata[,1:NCOL (rared_OTU)], permutations = 999, method = "bray")
+
+#PAIRWISE ADONIS
+#if Location comparison and BH
+pairwise.adonis(x = OTU_plus_metadata[,1:NCOL(rared_OTU)], factors = OTU_plus_metadata$Diet, p.adjust.m = "BH")
+
+pairwise.adonis(x = OTU_plus_metadata[,1:NCOL(rared_OTU)], factors = OTU_plus_metadata$Species, p.adjust.m = "BH")
+
+#source("parwise.adonis.rî")
+#using BH (or FDR is  is same as qiime p adjusted values)
+
+# Adonis is permanova in the vegan package!
+
+```
+
+
+```{r beta diversity plot}
+#We can add information like the p-value, r-squared and other information to the NMDS plot.
+#Please also add a title, P value and R squared value.
+#this creates an nmds plot with preassigned colors 
+
+ggplot(data = nmds_plus_metadata) +
+aes(x = MDS1, y = MDS2, color = Diet)+ #Creates and colors legend to match, modify after $.
+  geom_point(size=3) +
+  labs(col = "Diet") + #Renames legend, modifiable within quotes.
+  ggtitle("NMDS Foregut", subtitle = bquote('P ##,'~R^2~ '= ##')) + #Adds tittle and subtitle. 
+  # Can modify p and r-squared values + title.
+  theme_classic(base_size = 14, base_line_size = .5)
+
+ggplot(data = nmds_plus_metadata) +
+aes(x = MDS1, y = MDS2, color = Species)+ #Creates and colors legend to match, modify after $.
+  geom_point(size=3) +
+  labs(col = "Species") + #Renames legend, modifiable within quotes.
+  ggtitle("NMDS Grunter Species", subtitle = bquote('P ##,'~R^2~ '##')) + #Adds tittle and subtitle. 
+  # Can modify p and r-squared values + title.
+  theme_classic(base_size = 14, base_line_size = .5)
+
+#color by diet and shape by species
+
+#assign colors to the dots and change shapes if wanted
+ggplot(data = nmds_plus_metadata) +
+  aes(x = MDS1, y = MDS2, group = Diet)+ #Creates and colors legend to match, modify after $.
+  geom_point(aes(shape=Species, color=Diet), size=7, stroke = 2) +
+  scale_shape_manual(values=c(1, 19, 15, 17, 18 , 11))+
+  scale_color_manual(values=c('tomato', 'steelblue', 'plum3'))+ 
+  labs(col = "Diet") + #Renames legend, modifiable within quotes.
+  ggtitle("NMDS Grunter Foregut", subtitle = bquote('Before EPGLS Diet: P = 0.001,'~R^2~ '= 0.182. Species: P = 0.009,'~R^2~ '= 0.137. After EPGLS Diet: P = 0.981')) +#Adds tittle and subtitle. 
+  # Can modify p and r-squared values + title.
+  theme_classic(base_size = 14, base_line_size = .5)
+
+#save nmds plot
+ggsave(filename="NMDS_Grunter_Foregut.png", width=10, height=7)
+
+#Color by gut region
+ggplot(data = nmds_plus_metadata) +
+  aes(x = MDS1, y = MDS2, group = GutRegion)+ #Creates and colors legend to match, modify after $.
+  geom_point(aes(shape=Species, color=GutRegion), size=7, stroke = 2) +
+  scale_shape_manual(values=c(1, 19, 15, 17, 18 , 11))+
+  scale_color_manual(values=c('#E69F00', '#56B4E9', '#009E73'))+ 
+  labs(col = "Gut Region") + #Renames legend, modifiable within quotes.
+  ggtitle("NMDS Grunter All by Gut Region", subtitle = bquote('Diet: P < 0.05,'~R^2~ '= 0.135. Gut Region: P < 0.05,'~R^2~ '= 0.040. Species: P < 0.05,'~R^2~ '= 0.091')) +#Adds tittle and subtitle. 
+  # Can modify p and r-squared values + title.
+  theme_classic(base_size = 14, base_line_size = .5)
+
+#save nmds plot
+ggsave(filename="NMDS_Grunter_Al_by_GutRegionl.png", width=10, height=7)
+
+#label with name 
+#ggplot(data = nmds_plus_metadata) +
+#  aes(x = MDS1, y = MDS2, group = Location)+ #Creates and colors legend to match, modify after $.
+# geom_point(aes(shape=Location, color=Location), size=7) +
+#geom_text(aes(label = sampleid), vjust = -1, hjust = 0.5, size = 3) + 
+#  scale_shape_manual(values=c(19, 15))+
+#  scale_color_manual(values=c('tomato','steelblue', 'plum3', 'gray50'))+ 
+#  labs(col = "Location") + #Renames legend, modifiable within quotes.
+#  ggtitle("NMDS CV all sites", subtitle = bquote('P = 0.043,'~R^2~ '= 0.145')) +#Adds tittle and subtitle. 
+  # Can modify p and r-squared values + title.
+#  theme_classic(base_size = 14, base_line_size = .5)
+
+```
+```{r load phylogenetic tree}
+ 
+#phylogenetic tree (newick format)
+tree <- ladderize(read.tree("Terapontoidei_CON_TREE.nwk"))
+
+```
+
+```{r lm.rrpp.ws on shannon alpha diversity}
+#Extract unique species from merged_alpha
+species_in_data <- unique(merged_alpha$Species)
+
+#Check for species in data not found in the tree tips
+missing_species <- setdiff(species_in_data, tree$tip.label)
+
+#misspelled kuhlia
+#merged_alpha$Species <- gsub("Kuhlia_ruprestris", "Kuhlia_rupestris", merged_alpha$Species)
+#redo the extract unique species from merged_alpha
+#Prune the tree to keep only species present in your data
+tree.pruned <- keep.tip(tree, species_in_data)
+plot(tree.pruned, show.tip.label = TRUE)
+edgelabels(round(tree.pruned$edge.length, 2), bg="black", col="white", font=2)
+
+#tree.ladderize <- ladderize(tree.pruned)
+#plot(tree.ladderize, show.tip.label = TRUE)
+
+#Create the phylogenetic covariance matrix from pruned tree
+Cov <- vcv.phylo(tree.pruned)
+```
+
+
+```{r lm.rrpp.ws on shannon alpha diversity}
+#Ensure species factor levels in merged_alpha exactly match pruned tree tip labels
+merged_alpha$Species <- factor(merged_alpha$Species, levels = tree.pruned$tip.label)
+
+# Reorder merged_chao rows to match tree tip order (keeps all individuals)
+merged_alpha <- merged_alpha[order(match(merged_alpha$Species, tree.pruned$tip.label)), ]
+
+#Prepare Y matrix (Shannon alpha diversity as single-column matrix)
+Y <- as.matrix(merged_alpha$`diversity(rared_OTU, index = "shannon")`)
+
+#Fit phylogenetic linear model with lm.rrpp.ws
+fit_Species <- lm.rrpp.ws(f1 = Y ~ Species,
+                  data = merged_alpha,
+                  subjects = "Species",
+                  Cov = Cov)
+
+#View summary of the model results
+summary(fit_Species)
+
+#ANOVA
+anova_results_Species <- anova(fit_Species)
+print(anova_results_Species)
+
+#also include diet and gut region
+merged_alpha$Diet <- factor(merged_alpha$Diet)
+
+fit_interactions <- lm.rrpp.ws(f1 = Y ~ Diet * Species,
+                  data = merged_alpha,
+                  subjects = "Species",
+                  Cov = Cov)
+#ANOVA
+anova_interactions <- anova(fit_interactions)
+print(anova_interactions)
+
+#separate
+fit_separate <- lm.rrpp.ws(f1 = Y ~ Diet + Species,
+                  data = merged_alpha,
+                  subjects = "Species",
+                  Cov = Cov)
+
+#ANOVA
+anova_separate <- anova(fit_separate)
+print(anova_separate)
+```
+
+
+```{r lm.rrpp.ws on shannon alpha diversity}
+#without Species included in the model
+fit_interaction_diet_gutregion <- lm.rrpp.ws(f1 = Y ~ Diet,
+                  data = merged_alpha,
+                  subjects = "Species",
+                  Cov = Cov)
+
+#ANOVA
+anova_interaction_diet_gutregion <- anova(fit_interaction_diet_gutregion)
+print(anova_interaction_diet_gutregion)
+###################################
+###################################
+###################################
+#extended.pgls in geomorph package
+epgls_fit_dietgut_interaction_shannon <- extended.pgls(f1 = Y ~ Diet,
+                                         data = merged_alpha,
+                                         phy = tree.pruned,
+                                         species = "Species")
+summary(epgls_fit_dietgut_interaction_shannon)
+anova(epgls_fit_dietgut_interaction_shannon)
+```
+
+```{r lm.rrpp.ws on Chao1 richness}
+#misspelled kuhlia
+#merged_chao$Species <- gsub("Kuhlia_ruprestris", "Kuhlia_rupestris", merged_chao$Species)
+
+#Extract unique species from merged_chao
+species_in_chao1 <- unique(merged_chao$Species)
+
+
+#Check for species in data not found in the tree tips
+missing_species <- setdiff(species_in_chao1, tree$tip.label)
+
+#Prune the tree to keep only species present in your data
+tree.pruned <- keep.tip(tree, species_in_chao1)
+
+#Create the phylogenetic covariance matrix from pruned tree
+Cov <- vcv.phylo(tree.pruned)
+
+#Ensure species factor levels in merged_alpha exactly match pruned tree tip labels
+merged_chao$Species <- factor(merged_chao$Species, levels = tree.pruned$tip.label)
+
+# Reorder merged_chao rows to match tree tip order (keeps all individuals)
+merged_chao <- merged_chao[order(match(merged_chao$Species, tree.pruned$tip.label)), ]
+
+#Prepare Y matrix (Choa1 as single-column matrix)
+Y <- as.matrix(merged_chao$`S.chao1`)
+
+#Fit phylogenetic linear model with lm.rrpp.ws
+fit_Species <- lm.rrpp.ws(f1 = Y ~ Species,          # Add other predictors if you have them
+                  data = merged_chao,
+                  subjects = "Species",
+                  Cov = Cov)
+
+#View summary of the model results
+summary(fit_Species)
+
+#ANOVA
+anova_results_species <- anova(fit_Species)
+print(anova_results_species)
+```
+
+
+```{r lm.rrpp.ws on Chao1 richness}
+#also include diet and gut region
+merged_chao$Diet <- factor(merged_chao$Diet)
+merged_chao$GutRegion <- factor(merged_chao$GutRegion)
+
+#without Species included in the model
+fit_interaction_diet_gutregion <- lm.rrpp.ws(f1 = Y ~ Diet,
+                  data = merged_chao,
+                  subjects = "Species",
+                  Cov = Cov)
+
+#ANOVA
+anova_interaction_diet_gutregion <- anova(fit_interaction_diet_gutregion)
+print(anova_interaction_diet_gutregion)
+###################################
+###################################
+###################################
+#extended.pgls in geomorph package
+fit_dietgut_interaction <- extended.pgls(f1 = Y ~ Diet,
+                                         data = merged_chao,
+                                         phy = tree.pruned,
+                                         species = "Species")
+summary(fit_dietgut_interaction)
+anova(fit_dietgut_interaction)
+
+```
+
+```{r EPGLS on beta diversity-multivariate}
+#Load libraries
+library(ape)
+library(geomorph)
+library(dplyr)
+
+
+#Extract unique species from merged_chao
+species_in_nmds <- unique(nmds_plus_metadata$Species)
+
+
+#Check for species in data not found in the tree tips
+missing_species <- setdiff(species_in_nmds, tree$tip.label)
+
+#Ensure species factor levels in merged_alpha exactly match pruned tree tip labels
+nmds_plus_metadata$Species <- factor(nmds_plus_metadata$Species, levels = tree.pruned$tip.label)
+
+# Reorder merged_chao rows to match tree tip order (keeps all individuals)
+nmds_plus_metadata <- nmds_plus_metadata[order(match(nmds_plus_metadata$Species, tree.pruned$tip.label)), ]
+
+#Combine NMDS axes into a multivariate response
+Y_beta <- cbind(nmds_plus_metadata$MDS1, nmds_plus_metadata$MDS2)
+
+#EPGLS
+fit_beta <- lm.rrpp.ws(
+  f1 = Y_beta ~ Diet,
+  subjects = "Species",          # accounts for repeated measures within species
+  data = nmds_plus_metadata,
+  Cov = Cov
+)
+
+#MANOVA to handle multivariate response
+fit_beta_m <- manova.update(fit_beta)
+
+#View multivariate test results (Wilks)
+manova_results <- summary(fit_beta_m, test = "Wilks")
+print(manova_results)
+```
+
+
+```{r EPGLS on beta diversity-multivariate}
+#EPGLS
+fit_beta_diet_gutregion <- lm.rrpp.ws(
+  f1 = Y_beta ~ Diet,
+  subjects = "Species",          # accounts for repeated measures within species
+  data = nmds_plus_metadata,
+  Cov = Cov
+)
+
+#MANOVA to handle multivariate response
+fit_beta_m_diet_gutregion <- manova.update(fit_beta_diet_gutregion)
+
+#View multivariate test results (Wilks)
+manova_results_diet_gutregion <- summary(fit_beta_m_diet_gutregion, test = "Wilks")
+print(manova_results_diet_gutregion)
+
+
+###################################
+###################################
+###################################
+#extended.pgls in geomorph package
+epgls_fit_dietgut_interaction <- extended.pgls(f1 = Y_beta ~ Diet,
+                                         data = nmds_plus_metadata,
+                                         phy = tree.pruned,
+                                         species = "Species")
+#MANOVA to handle multivariate response
+epgls_fit_dietgut_interaction <- manova.update(epgls_fit_dietgut_interaction)
+
+#View multivariate test results (Wilks)
+manova_results_epgls_fit_dietgut_interaction <- summary(epgls_fit_dietgut_interaction, test = "Wilks")
+print(manova_results_epgls_fit_dietgut_interaction)
+
+
+```
+```{r epgls on NMDS 1}
+#Combine NMDS axes into a multivariate response
+Y_NMDS1 <- as.matrix(nmds_plus_metadata$MDS1)
+
+#extended.pgls in geomorph package
+epgls_Y_NMDS1 <- extended.pgls(f1 = Y_NMDS1 ~ Diet,
+                                         data = nmds_plus_metadata,
+                                         phy = tree.pruned,
+                                         species = "Species")
+
+summary(epgls_Y_NMDS1)
+anova(epgls_Y_NMDS1)
+```
+```{r Getting one value for each Species for shannons alpha diversity}
+library(dplyr)
+library(ape)
+library(nlme)
+library(geiger)  # o
+# Compute mean Shannon diversity per Species
+species_mean_shannon <- aggregate(
+  merged_alpha$`diversity(rared_OTU, index = "shannon")`,
+  by = list(Species = merged_alpha$Species),
+  FUN = mean
+)
+
+# Rename the column for clarity
+colnames(species_mean_shannon)[2] <- "mean_shannon"
+
+# View results
+species_mean_shannon
+
+# Create correlation structure with lambda = 0
+bm_lambda0 <- corPagel(value = 0, phy = tree.pruned, fixed = TRUE)
+
+# Fit OLS via gls
+ols_gls <- gls(mean_shannon ~ 1,  # or + Diet if you want
+               data = species_mean_shannon,
+               correlation = bm_lambda0,
+               method = "ML")
+
+summary(ols_gls)
+
+# Ensure rownames of species_mean_shannon match tip labels
+rownames(species_mean_shannon) <- species_mean_shannon$Species
+
+# Brownian motion correlation structure
+bm_cor <- corBrownian(phy = tree.pruned)
+ou_cor <- corMartins(1, phy = tree.pruned)  # OU model, alpha = 1 is starting guess
+
+pgls_bm <- gls(
+  mean_shannon ~ 1,  # or ~ Diet if you include Diet
+  correlation = bm_cor,
+  data = species_mean_shannon,
+  method = "ML"  # maximum likelihood
+)
+summary(pgls_bm)
+
+pgls_ou <- gls(
+  mean_shannon ~ 1,  # same here, can include Diet
+  correlation = ou_cor,
+  data = species_mean_shannon,
+  method = "ML"
+)
+summary(pgls_ou)
+
+AIC(ols_gls, pgls_bm, pgls_ou)  # compare model fits
+```
+
+
+```{r AIC weights}
+aic_values <- c(ols_gls = 12.663433,
+                pgls_bm = 9.246232,
+                pgls_ou = 14.663433)
+
+# Compute delta AIC
+delta_aic <- aic_values - min(aic_values)
+
+# Relative likelihood
+rel_lik <- exp(-0.5 * delta_aic)
+
+# AIC weights
+aic_weights <- rel_lik / sum(rel_lik)
+aic_weights
+
+#results
+   ols_gls    pgls_bm    pgls_ou 
+0.14515666 0.80144319 0.05340015 
+
+#OGLS Bm supports 80% of the model
+```
+
+```{r determining the right model}
+############################################################
+# Load tree and prune to species in dataset
+############################################################
+
+library(ape)
+library(geomorph)
+
+# Read and ladderize tree
+tree <- ladderize(read.tree("Terapontoidei_CON_TREE.nwk"))
+
+# Extract species present in data
+species_in_data <- unique(merged_alpha$Species)
+
+# Prune phylogeny to the species in your dataset
+tree.pruned <- keep.tip(tree, species_in_data)
+
+
+############################################################
+# Prepare covariance matrix and data ordering
+############################################################
+
+# Phylogenetic covariance matrix
+Cov <- vcv.phylo(tree.pruned)
+
+# Match species order in data to pruned tree
+merged_alpha$Species <- factor(merged_alpha$Species,
+                               levels = tree.pruned$tip.label)
+
+merged_alpha <- merged_alpha[order(match(merged_alpha$Species,
+                                         tree.pruned$tip.label)), ]
+
+# Extract response variable
+Y <- as.matrix(merged_alpha$`diversity(rared_OTU, index = "shannon")`)
+
+# Ensure Diet is a factor
+merged_alpha$Diet <- factor(merged_alpha$Diet)
+
+
+############################################################
+# NON-PHYLEGENETIC MODELS
+############################################################
+
+# Standard linear model (no phylogeny)
+lm_no_phy <- lm(Y ~ Diet, data = merged_alpha)
+
+# Summaries
+summary(lm_no_phy)
+anova(lm_no_phy)
+AIC(lm_no_phy)
+
+
+############################################################
+# PHYLEGENETIC MODELS (RRPP + PGLS)
+############################################################
+
+### 2. extended.pgls (Pagel λ estimated)
+fit_epgls <- extended.pgls(
+  f1 = Y ~ Diet,
+  data = merged_alpha,
+  phy = tree.pruned,
+  species = "Species"
+)
+
+summary(fit_epgls)
+anova(fit_epgls)
+
+
+############################################################
+# MODEL COMPARISON
+############################################################
+
+# Compare AIC across models
+AIC(lm_no_phy)
+AIC(fit_epgls)
+
+# Extract Pagel lambda estimate
+fit_epgls$lambda
+
+
+############################################################
+# Notes:
+# - If AIC(phylo) < AIC(non-phylo), phylogeny improves fit.
+# - If lambda ~ 0, phylogeny is not important.
+# - If lambda > 0.1–0.2 or significant, include phylogeny.
+############################################################
+
+
+# With phylogeny (lambda estimated)
+fit_phy <- extended.pgls(Y ~ Diet, data = merged_alpha, phy = tree.pruned, species="Species")
+
+# Without phylogeny (lambda fixed at 0)
+fit_no_phy <- extended.pgls(Y ~ Diet, data = merged_alpha, phy = tree.pruned, species="Species", lambda=0)
+
+# Compare F / Z / R² for Diet between models
+anova(fit_no_phy)
+anova(fit_phy)
+
+
+```
+
+```{r add vectors to plot, finding features}
+#MAKING BIPLOT FOR FEATURE VECTORS
+OTU_table_individual<-rared_OTU %>%
+  as_tibble(rownames="Individual")
+
+subsample_tbl <- OTU_table_individual %>%
+  pivot_longer(-Individual)%>%
+  group_by(Individual) %>%
+  mutate(total = sum(value)) %>%
+  filter(total > 7700) %>%
+  uncount(value) %>%
+  slice_sample(n=7700) %>%
+  count(Individual, name) %>%
+  pivot_wider(names_from="name", values_from="n", values_fill=0) %>%
+  pivot_longer(-Individual)
+
+
+nmds_positions <- scores(NMDS1, display = "sites") %>%
+  as_tibble(rownames = "Individual")
+
+subsample_tbl
+nmds_positions
+
+nmds_shared<- inner_join(subsample_tbl, nmds_positions)
+
+library(broom)
+cor_x <- nmds_shared %>%
+  nest(data = -name) %>%
+  mutate(cor_x = map(data, 
+                     ~cor.test(.x$value, .x$NMDS1, 
+                               method="spearman", 
+                               exact=FALSE) %>% tidy())) %>%
+  unnest(cor_x) %>%
+  select(name, estimate, p.value)
+
+cor_x
+
+cor_y <- nmds_shared %>%
+  nest(data = -name) %>%
+  mutate(cor_y = map(data, 
+                     ~cor.test(.x$value, .x$NMDS2, 
+                               method="spearman", 
+                               exact=FALSE) %>% tidy())) %>%
+  unnest(cor_y) %>%
+  select(name, estimate, p.value)
+
+cor_y
+
+correlations <- inner_join(cor_x, cor_y, by="name")
+```
+
+
+```{r add vectors to plot, choosing cutoff}
+#choose cutoff and adjust by how many taxa you want to have as high correlation
+#could shrink or increase p value 
+#has 425
+correlations %>%
+  filter(p.value.x < 0.1 | p.value.y < 0.1)
+
+
+#with p=0.05 has 323 taxa
+correlations %>%
+  filter(p.value.x < 0.05 | p.value.y < 0.05)
+```
+
+
+```{r add vectors to plot, choosing cutoff}
+#with p=0.005 has 104 taxa
+correlations %>%
+  filter(p.value.x < 0.005 | p.value.y < 0.005)
+```
+
+
+```{r add vectors to plot, choosing cutoff}
+#with p=0.0015 has 55 taxa
+correlations %>%
+  filter(p.value.x < 0.0015 | p.value.y < 0.0015)
+```
+
+
+
+```{r add vectors to plot, choosing cutoff}
+#with p=0.015 has 161 taxa
+correlations %>%
+  filter(p.value.x < 0.015 | p.value.y < 0.015)
+```
+
+
+```{r add vectors to plot, choosing cutoff}
+#try estimate as a filter has 38 taxa
+correlations %>%
+  filter(abs(estimate.x) > 0.75 | abs(estimate.y) > 0.75)
+```
+
+
+```{r add vectors to plot, choosing cutoff}
+#going to go with p value of 0.0015
+high_corr<- correlations %>%
+  filter(p.value.x < 0.0015 | p.value.y < 0.0015)
+
+high_corr
+
+high_corr %>%
+  ggplot(aes(x=0, xend=estimate.x, y=0, yend=estimate.y)) +
+  geom_segment()
+
+write.table(high_corr, file = "high_corr.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
+
+```
+
+
+```{r add vectors to plot, editing nmds}
+#plot segments on coordination, just need to get rid of group Location on aes MDS line
+#assign colors to the dots and change shapes if wanted
+ggplot(data = nmds_plus_metadata) +
+  aes(x = MDS1, y = MDS2, group = Diet)+ #Creates and colors legend to match, modify after $.
+  geom_point(aes(shape=Treatment, color=Diet), size=7, stroke = 2) + 
+  geom_segment(data=high_corr, aes(x=0, xend=estimate.x, y=0, yend=estimate.y)) +
+  geom_text_repel(data=high_corr, aes(x=estimate.x, y=estimate.y, label=name), min.segment.length = 0.01) +
+  scale_shape_manual(values=c(1, 19))+
+  scale_color_manual(values=c('steelblue', 'tomato', 'plum3'))+ 
+  labs(col = "Diet") + #Renames legend, modifiable within quotes.
+  ggtitle("NMDS Hindgut with feature vectors", subtitle = bquote('Diet: P < 0.05,'~R^2~ '= 0.264. Treatment: P = 0.135,'~R^2~ '= 0.0355')) +#Adds tittle and subtitle. 
+  # Can modify p and r-squared values + title.
+  theme_classic(base_size = 14, base_line_size = .5)
+
+ggplot(data = nmds_plus_metadata) +
+  geom_point(aes(x = MDS1, y = MDS2, shape = Treatment, color = Diet, group = Diet), size = 7, stroke = 2) + 
+  geom_segment(data = high_corr, aes(x = 0, xend = estimate.x, y = 0, yend = estimate.y)) +
+  geom_text_repel(data = high_corr, aes(x = estimate.x, y = estimate.y, label = name), min.segment.length = 0.01) +
+  scale_shape_manual(values = c(1, 19)) +
+  scale_color_manual(values = c('steelblue', 'tomato', 'plum3')) + 
+  labs(col = "Diet") +
+  ggtitle("NMDS Hindgut with feature vectors",
+          subtitle = bquote('Diet: P < 0.05,'~R^2~ '= 0.264. Treatment: P = 0.135,'~R^2~ '= 0.0355')) +
+  theme_classic(base_size = 14, base_line_size = .5)
+
+
+ggsave(filename="NMDS_Hindgut_with_feature_vectors.png") 
+
+#get rid of vector labels
+ggplot(data = nmds_plus_metadata) +
+  aes(x = MDS1, y = MDS2)+ 
+  geom_point(aes(shape=Location, color=Location), size=3, stroke=3) + 
+  geom_segment(data=high_corr, aes(x=0, xend=estimate.x, y=0, yend=estimate.y)) +
+  scale_shape_manual(values=c(6, 5, 2, 1)) +
+  scale_color_manual(values=c('tomato','steelblue', 'plum3', 'gray50'))+ 
+  labs(col = "Location") + 
+  ggtitle("NMDS CV intestine", subtitle = bquote('P = 0.043,'~R^2~ '= 0.145')) + 
+  # Can modify p and r-squared values + title.
+  theme_classic(base_size = 14, base_line_size = 2)
+
+ggsave(filename="NMDS_vectors_no_names_Cv_all_sites.png", width=7, height=5) 
+
+```
+```{r indicator species analysis}
+#INDICATOR SPECIES
+library(indicspecies)
+
+indicatorsp = multipatt(OTU_plus_metadata[,1:NCOL(rared_OTU)], OTU_plus_metadata$Diet, func = "r.g", control = how(nperm=9999))
+summary(indicatorsp)
+
+Species_indicatorsp = multipatt(OTU_plus_metadata[,1:NCOL(rared_OTU)], OTU_plus_metadata$Species, func = "r.g", control = how(nperm=9999))
+summary(Species_indicatorsp)
+
+```

@@ -1,0 +1,77 @@
+---
+title: "Relative Abundance of Genus"
+author: "MJH"
+date: "2025-09-11"
+output: html_document
+---
+
+```{r}
+# Load packages
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(forcats)
+library(RColorBrewer)
+
+# Read in Excel
+df <- read_excel("taxa-bar-plot-top10-genus.xlsx") %>%
+  filter(!is.na(Sample)) %>%  # remove any blank rows
+  mutate(
+    Region = sub(".*_(FG|MG|HG)$", "\\1", Sample),         # extract gut region
+    Species = sub("_(FG|MG|HG)$", "", Sample),             # remove suffix
+    Region = recode(Region, FG = "Foregut", MG = "Midgut", HG = "Hindgut")
+  )
+
+# Convert wide → long
+df_long <- df %>%
+  pivot_longer(-c(Sample, Region, Species),
+               names_to = "Genus",
+               values_to = "RelativeAbundance")
+
+# Keep species order as in Excel
+df_long$Species <- factor(df_long$Species, levels = unique(df$Species))
+
+# Explicit facet order: Foregut → Midgut → Hindgut
+df_long$Region <- factor(df_long$Region, levels = c("Foregut", "Midgut", "Hindgut"))
+
+# Manual phylum order (adjust as you like!)
+genus_order <- c("Clostridium sensu stricto 1",	"Cetobacterium",	"Peptostreptococcaceae (f)",	"Lachnospiraceae (f)",	"Paraclostridium",	"Clostridia (c)",	"Terrisporobacter",	"Anaerosporobacter", "Fusobacteriaceae (f)",	"Kocuria", "Other")
+
+
+df_long$Genus <- factor(df_long$Genus, levels = genus_order)
+
+okabe_ito <- c(
+  "#E69F00", # orange
+  "#56B4E9", # sky blue
+  "#009E73", # bluish green
+  "#F0E442", # yellow
+  "#0072B2", # blue
+  "#D55E00", # vermillion (red-orange)
+  "#CC79A7", # reddish purple
+  "#8DD3C7", # soft turquoise (lightened green-blue)
+  "#FB8072",  # coral pink (gentle warm accent)
+  "#BEBADA",  # lavender (light purple)
+  "#999999" # gray
+)
+
+# Plot
+ggplot(df_long, aes(x = Species, y = RelativeAbundance, fill = Genus)) +
+  geom_bar(stat = "identity") +
+  facet_grid(. ~ Region, scales = "free_x", space = "free_x") +  # horizontal grouping
+  labs(x = NULL, y = "Relative Abundance (%)", fill = "Genus") +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = rep(okabe_ito, length.out = length(genus_order))) +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+    axis.text.y = element_text(size = 10),
+    axis.title.y = element_text(size = 12, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 10),
+    strip.text = element_text(size = 12, face = "bold") # facet labels
+  )
+
+ggsave(filename="RelAbund_10_genus_all_regions.png", height = 10, width = 15) 
+```
+

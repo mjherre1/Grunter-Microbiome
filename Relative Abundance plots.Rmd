@@ -1,0 +1,292 @@
+---
+title: "Relative Abundance"
+author: "MJH"
+date: "2025-09-11"
+output: html_document
+---
+```{r}
+# Load packages
+library(readxl)   # for reading Excel files
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# 1. Read in your Excel file
+df <- read_excel("level2 phyla top 8 foregut.xlsx")
+
+# 2. Move rownames (sample names) into a column if needed
+# (If your Excel file already has the sample names in the first column, this step is not needed)
+# Suppose your first column is called "Sample"
+# Example:
+# Sample | Bacillota | Fusobacteriota | ...
+# Kuhlia_ruprestris_FG | 77.9 | 5.39 | ...
+# etc.
+
+# 3. Convert from wide to long format
+df_long <- df %>%
+  pivot_longer(-Sample, names_to = "Phylum", values_to = "RelativeAbundance")
+
+# 4. Plot stacked barplot
+ggplot(df_long, aes(x = Sample, y = RelativeAbundance, fill = Phylum)) +
+  geom_bar(stat = "identity") +
+  labs(x = NULL, y = "Relative Abundance (%)", fill = "Phylum") +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+    axis.text.y = element_text(size = 10),
+    axis.title.y = element_text(size = 12, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 10)
+  )
+
+
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(forcats)
+
+# Convert wide → long
+df_long <- df %>%
+  pivot_longer(-Sample, names_to = "Phylum", values_to = "RelativeAbundance")
+
+# Keep sample order as in Excel
+df_long$Sample <- factor(df_long$Sample, levels = df$Sample)
+
+# Order phyla within each sample so highest abundance stacks closest to 0
+df_long <- df_long %>%
+  group_by(Sample) %>%
+  mutate(Phylum = fct_reorder2(Phylum, Sample, RelativeAbundance))
+
+# Plot
+ggplot(df_long, aes(x = Sample, y = RelativeAbundance, fill = Phylum)) +
+  geom_bar(stat = "identity") +
+  labs(x = NULL, y = "Relative Abundance (%)", fill = "Phylum") +
+  scale_y_continuous(expand = c(0,0)) +   # y-axis starts at 0
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+    axis.text.y = element_text(size = 10),
+    axis.title.y = element_text(size = 12, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 10)
+  )
+
+
+library(RColorBrewer)
+
+# Okabe-Ito color-blind friendly palette
+okabe_ito <- c(
+  "#E69F00", # orange
+  "#56B4E9", # sky blue
+  "#009E73", # bluish green
+  "#F0E442", # yellow
+  "#0072B2", # blue
+  "#D55E00", # vermillion
+  "#CC79A7", # reddish purple
+  "#999999"  # gray
+)
+
+ggplot(df_long, aes(x = Sample, y = RelativeAbundance, fill = Phylum)) +
+  geom_bar(stat = "identity") +
+  labs(x = NULL, y = "Relative Abundance (%)", fill = "Phylum") +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = rep(okabe_ito, length.out = length(unique(df_long$Phylum)))) +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+    axis.text.y = element_text(size = 10),
+    axis.title.y = element_text(size = 12, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 10)
+  )
+
+```
+
+---
+title: "Relative Abundance"
+author: "MJH"
+date: "2025-09-11"
+output: html_document
+---
+```{r}
+# Load packages
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(RColorBrewer)
+
+# Set working directory
+
+# 1. Read in Excel file
+df <- read_excel("level2 phyla top 5 foregut.xlsx")
+
+# 2. Convert wide → long
+df_long <- df %>%
+  pivot_longer(-Sample, names_to = "Phylum", values_to = "RelativeAbundance")
+
+# 3. Keep sample order as in Excel
+df_long$Sample <- factor(df_long$Sample, levels = df$Sample)
+
+# 4. Define manual order of phyla (bottom to top of bars, legend order)
+phylum_order <- c(
+  "Bacillota",
+  "Fusobacteriota",
+  "Actinomycetota",
+  "Cyanobacteria",
+  "Pseudomonadota",
+  "Other"
+)
+
+df_long$Phylum <- factor(df_long$Phylum, levels = phylum_order)
+
+# 5. Okabe-Ito color-blind friendly palette
+okabe_ito <- c(
+  "#E69F00", # orange
+  "#56B4E9", # sky blue
+  "#009E73", # bluish green
+  "#F0E442", # yellow
+  "#D55E00", # vermillion
+  "#999999"  # gray
+)
+
+# 6. Plot
+ggplot(df_long, aes(x = Sample, y = RelativeAbundance, fill = Phylum)) +
+  geom_bar(stat = "identity") +
+  labs(x = NULL, y = "Relative Abundance (%)", fill = "Phylum") +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = rep(okabe_ito, length.out = length(unique(df_long$Phylum)))) +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+    axis.text.y = element_text(size = 10),
+    axis.title.y = element_text(size = 12, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 10)
+  )
+
+
+ggsave(filename="RelAbund_5_foregut.png") 
+
+```
+```{r}
+# Load packages
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# Set working directory
+
+# Read in your combined Excel file
+df <- read_excel("level2 phyla top 5 all gut.xlsx")
+
+# Convert wide → long
+df_long <- df %>%
+  pivot_longer(-Sample, names_to = "Phylum", values_to = "RelativeAbundance")
+
+# Extract gut region (FG, MG, HG) and species name
+df_long <- df_long %>%
+  mutate(
+    Region = sub(".*_(FG|MG|HG)$", "\\1", Sample),
+    Species = sub("_(FG|MG|HG)$", "", Sample)
+  )
+
+# Keep sample order as in Excel (species order fixed)
+df_long$Species <- factor(df_long$Species, levels = unique(df$Sample %>% sub("_(FG|MG|HG)$","",.)))
+
+# Define manual phylum order
+phylum_order <- c("Bacillota","Fusobacteriota","Actinomycetota",
+                  "Cyanobacteria","Pseudomonadota","Other")
+df_long$Phylum <- factor(df_long$Phylum, levels = phylum_order)
+
+# Okabe-Ito color-blind friendly palette
+okabe_ito <- c(
+  "#E69F00", # orange
+  "#56B4E9", # sky blue
+  "#009E73", # bluish green
+  "#F0E442", # yellow
+  "#0072B2", # blue
+  "#999999"  # gray
+)
+
+# Plot with facets
+ggplot(df_long, aes(x = Species, y = RelativeAbundance, fill = Phylum)) +
+  geom_bar(stat = "identity") +
+  facet_wrap(~ Region, ncol = 1, scales = "free_x") +
+  labs(x = NULL, y = "Relative Abundance (%)", fill = "Phylum") +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = okabe_ito) +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 9),
+    axis.text.y = element_text(size = 10),
+    axis.title.y = element_text(size = 12, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 10),
+    strip.text = element_text(size = 12, face = "bold")  # facet labels
+  )
+
+```
+```{r}
+# Load packages
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(forcats)
+
+# Read in Excel
+df <- read_excel("level2 phyla top 5 all gut.xlsx") %>%
+  filter(!is.na(Sample)) %>%  # remove any blank rows
+  mutate(
+    Region = sub(".*_(FG|MG|HG)$", "\\1", Sample),         # extract gut region
+    Species = sub("_(FG|MG|HG)$", "", Sample),             # remove suffix
+    Region = recode(Region, FG = "Foregut", MG = "Midgut", HG = "Hindgut")
+  )
+
+# Convert wide → long
+df_long <- df %>%
+  pivot_longer(-c(Sample, Region, Species),
+               names_to = "Phylum",
+               values_to = "RelativeAbundance")
+
+# Keep species order as in Excel
+df_long$Species <- factor(df_long$Species, levels = unique(df$Species))
+
+# Explicit facet order: Foregut → Midgut → Hindgut
+df_long$Region <- factor(df_long$Region, levels = c("Foregut", "Midgut", "Hindgut"))
+
+# Manual phylum order (adjust as you like!)
+phylum_order <- c("Bacillota", "Fusobacteriota", "Actinomycetota",
+                  "Cyanobacteria", "Pseudomonadota", "Other")
+
+df_long$Phylum <- factor(df_long$Phylum, levels = phylum_order)
+
+# Define color-blind friendly palette
+okabe_ito <- c(
+  "#E69F00", "#56B4E9", "#009E73",
+  "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#999999"
+)
+
+# Plot
+ggplot(df_long, aes(x = Species, y = RelativeAbundance, fill = Phylum)) +
+  geom_bar(stat = "identity") +
+  facet_grid(. ~ Region, scales = "free_x", space = "free_x") +  # horizontal grouping
+  labs(x = NULL, y = "Relative Abundance (%)", fill = "Phylum") +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = rep(okabe_ito, length.out = length(phylum_order))) +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+    axis.text.y = element_text(size = 10),
+    axis.title.y = element_text(size = 12, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 10),
+    strip.text = element_text(size = 12, face = "bold") # facet labels
+  )
+
+ggsave(filename="RelAbund_5_all_regions.png", height = 10, width = 15) 
+```
+
