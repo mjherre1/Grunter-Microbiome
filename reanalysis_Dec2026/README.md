@@ -24,7 +24,8 @@ Run with R 4.6.2 (vegan 2.7.5, MCMCglmm 2.36, lmerTest 3.2.1, ape 5.8.1, lme4, c
 
 - **Rarefaction:** diversity and Bray-Curtis dissimilarity are calculated on each of 100 draws (6,700 reads) and then averaged. `OTU_filtered_plus_rarefied.tsv` averages the draws and rounds them, which biases Chao1, so it is not used here.
 - **Gut region:** tested within fish.
-- **Diet:** tested among species, with the same weight for each species.
+- **Taxonomic groups:** ASVs are grouped by genus, or by the lowest resolved rank within the same lineage, so unrelated "uncultured" lineages are not pooled (112 groups tested).
+- **Diet:** tested among species, with the same weight for each species (results weighted by fish are also printed).
 - **Alpha diversity:** Bayesian phylogenetic mixed models with phylogeny, species, collection site and fish as random effects.
 - **Sites:** the ten localities in Table S1. The two Burdekin River localities are kept separate.
 

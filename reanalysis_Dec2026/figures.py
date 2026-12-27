@@ -1,4 +1,4 @@
-"""Figures 1-6 . Usage: python figures.py <output folder> <destination folder>
+"""Figures 1-6. Usage: python figures.py <output folder> <destination folder>
 Every plotted value is read from CSV files written by grunter_reanalysis.R (Fig. 1 uses the pruned host tree)."""
 import csv,sys,os,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.path import Path; from matplotlib.lines import Line2D; from matplotlib.patches import Patch
@@ -36,7 +36,7 @@ f,axs=plt.subplots(2,3,figsize=(7,6.4),sharey=True,gridspec_kw=dict(wspace=.07,h
 P1={'Bacillota':'#E8B04A','Fusobacteriota':'#4F93C6','Actinomycetota':'#3BA384','Cyanobacteria':'#BACF63','Pseudomonadota':'#7B5EA7','Other':'#C9C9C9'}
 G=rd('fig_genera.csv'); order=[]; [order.append(r['taxon']) for r in G if r['taxon'] not in order]; pal=['#E8B04A','#4F93C6','#3BA384','#BACF63','#7B5EA7','#CC5340','#E79AB8','#8FD0C4','#F2CB8C','#26437A']; P2=dict(zip([o for o in order if o!='Other'],pal)); P2['Other']='#C9C9C9'
 lab=lambda n:n.replace('_',' ')
-for r,(R,P,tt) in enumerate(((rd('fig_phyla.csv'),P1,'Phylum'),(G,P2,'Genus'))):
+for r,(R,P,tt) in enumerate(((rd('fig_phyla.csv'),P1,'Phylum'),(G,P2,'Taxon'))):
     V={(q['Species'],q['GutRegion'],q['taxon']):float(q['pct']) for q in R}
     for c,g in enumerate(RG):
         a=axs[r,c]; b=np.full(6,100.)
@@ -65,12 +65,12 @@ f,a=plt.subplots(figsize=(6.5,3.6)); f.subplots_adjust(.27,.13,.985,.93); g=sort
 for i,r in enumerate(g):
     m,lo,hi=(float(r[k]) for k in('mean','lo','hi')); c='#2E6F95' if m>0 else '#B5653A'; a.plot([lo,hi],[i,i],color=c,lw=1.6); a.plot(m,i,'o',color=c,ms=5.5)
 a.axvline(0,color='#888888',lw=.8,ls='--'); a.set_yticks(range(len(g)),[lab(r['genus']) for r in g],fontsize=7.5)
-for t_,r in zip(a.get_yticklabels(),g): t_.set_style('normal' if '(f)' in r['genus'] or r['genus']=='TM7a' else 'italic')
+for t_,r in zip(a.get_yticklabels(),g): t_.set_style('normal' if '(' in r['genus'] or r['genus']=='TM7a' else 'italic')
 a.set_xlabel('Foregut to hindgut change in CLR abundance (mean and 95% CI, 26 fish)'); a.xaxis.grid(True,color='#eeeeee',lw=.6); a.set_axisbelow(True); a.text(0,1.02,'Lower in hindgut',transform=a.transAxes,fontsize=8,color='#B5653A'); a.text(1,1.02,'Higher in hindgut',transform=a.transAxes,ha='right',fontsize=8,color='#2E6F95'); save(f,'Fig4')
 # Fig 6 change in each fish
 f,bx=plt.subplots(1,2,figsize=(7,3.3)); f.subplots_adjust(.085,.24,.99,.86,wspace=.27)
 C=rd('fig_fish_change.csv'); rng=np.random.default_rng(2)
-for k,(col_,l) in enumerate((('ceto_change','Change in $\\it{Cetobacterium}$ (% of reads)'),('chao1_change','Change in Chao1 richness (ASVs)'))):
+for k,(col_,l) in enumerate((('ceto_change','Change in $\\it{Cetobacterium}$ (% points)'),('chao1_change','Change in Chao1 richness (ASVs)'))):
     b=bx[k]; b.axhline(0,color='#888888',lw=.8,ls='--')
     for i,s in enumerate(SP):
         z=np.array([float(r[col_]) for r in C if r['Species']==s]); j=np.linspace(-.2,.2,len(z)); rng.shuffle(j); c=DC[DIET[s]]; b.plot([i-.3,i+.3],[z.mean()]*2,color=c,lw=2.4); b.scatter(i+j,z,s=22,color=c,alpha=.75,edgecolor='white',lw=.5,zorder=4)
