@@ -30,10 +30,10 @@ Permutation: free
 Number of permutations: 9999
 
 adonis2(formula = AI ~ GutRegion, data = md, permutations = hw)
-         Df SumOfSqs      R2      F Pr(>F)    
-Model     2     3039 0.08502 3.4846  1e-04 ***
-Residual 75    32707 0.91498                  
-Total    77    35746 1.00000                  
+         Df SumOfSqs    R2      F Pr(>F)    
+Model     2     3218 0.081 3.3051  1e-04 ***
+Residual 75    36512 0.919                  
+Total    77    39730 1.000                  
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 Foregut Midgut R2 0.022 P 2e-04 
@@ -42,25 +42,29 @@ Foregut Hindgut R2 0.044 P 2e-04
           Df    Sum Sq    Mean Sq       F N.Perm Pr(>F)
 Groups     2 0.1547512 0.07737559 4.37009   9999  1e-04
 Residuals 75 1.3279290 0.01770572      NA     NA     NA
-share of within-fish variation: Bray 0.106 Aitchison 0.171 
+share of within-fish variation: Bray 0.106 Aitchison 0.166 
 
 ### Q1 taxa: linear mixed models on CLR, fish random
-genera tested 102 covering 97 % of reads; q<.05: 55  up 32  down 23 
+rank of tested groups:
+ c  f  g  o  p 
+ 5 22 77  6  2 
+taxonomic groups tested 112 covering 96 % of reads; q<.05: 60  up 35  down 25 
                        genus     F        P hind_minus_fore fish_up species_same Foregut Midgut Hindgut        q
-                     Devosia 22.56 1.04e-07          -2.978       5            5    1.12   0.71    0.38 9.27e-06
-               Cetobacterium 20.24 3.63e-07           2.134      24            5   12.57  22.05   30.32 1.23e-05
-        Fusobacteriaceae (f) 18.87 7.86e-07           2.186      24            6    0.73   1.01    1.37 2.00e-05
-                Helicobacter 17.13 2.15e-06           2.197      23            5    0.19   0.13    1.62 4.39e-05
-            Rhizobiaceae (f) 14.16 1.34e-05          -2.398       3            6    1.20   0.48    0.23 1.67e-04
-            Terrisporobacter 12.54 3.87e-05           2.106      22            6    1.18   1.21    1.54 3.06e-04
-         Ruminococcaceae (f) 12.40 4.25e-05           0.629      19            5    1.13   0.37    1.40 3.09e-04
-                     Kocuria 11.13 1.00e-04          -2.540       4            5    1.73   0.95    0.52 6.01e-04
-                        TM7a  9.93 2.33e-04          -2.036       5            5    1.12   0.34    0.29 1.19e-03
- Clostridium_sensu_stricto_1  7.99 9.71e-04           1.183      22            6   25.46  34.41   23.55 4.10e-03
-               Aeromicrobium  7.95 1.01e-03          -2.032       9            5    1.17   0.73    0.41 4.10e-03
-             Paraclostridium  7.46 1.46e-03           1.936      20            6    1.92   2.59    2.04 5.51e-03
-           Anaerosporobacter  7.25 1.71e-03           1.732      21            6    1.06   1.35    1.23 6.03e-03
-   Peptostreptococcaceae (f)  6.59 2.89e-03           1.361      21            6    7.25  10.31    9.19 8.68e-03
+                     Devosia 22.46 1.10e-07          -3.015       5            5    1.12   0.71    0.38 1.19e-05
+               Cetobacterium 20.24 3.63e-07           2.097      23            6   12.57  22.05   30.32 1.36e-05
+        Fusobacteriaceae (f) 18.70 8.62e-07           2.149      25            6    0.73   1.01    1.37 2.41e-05
+                Helicobacter 16.87 2.52e-06           2.161      24            5    0.19   0.13    1.62 4.92e-05
+            Rhizobiaceae (f) 14.37 1.18e-05          -2.435       4            6    1.20   0.48    0.23 1.77e-04
+            Terrisporobacter 12.21 4.81e-05           2.069      23            6    1.18   1.21    1.54 4.15e-04
+         Ruminococcaceae (f) 11.50 7.77e-05           0.729      20            5    1.22   0.43    1.62 5.44e-04
+                     Kocuria 11.17 9.74e-05          -2.577       5            5    1.73   0.95    0.52 6.42e-04
+                        TM7a 10.04 2.16e-04          -2.072       5            5    1.12   0.34    0.29 1.27e-03
+               Aeromicrobium  8.10 8.95e-04          -2.069       9            5    1.17   0.73    0.41 4.12e-03
+ Clostridium_sensu_stricto_1  7.75 1.17e-03           1.146      22            6   25.46  34.41   23.55 4.66e-03
+             Paraclostridium  7.29 1.67e-03           1.899      21            6    1.92   2.59    2.04 6.44e-03
+           Anaerosporobacter  7.05 2.01e-03           1.695      22            6    1.06   1.35    1.23 7.04e-03
+   Peptostreptococcaceae (f)  6.26 3.75e-03           1.324      21            6    7.25  10.31    9.19 1.05e-02
+          Cyanobacteriia (c)  5.05 1.00e-02          -0.894      15            5    1.40   0.48    0.12 2.20e-02
 Fusobacteriota 13.4 23.4 32.1 Friedman P 0.00012 fish H>F 20 
 Firmicutes 56.7 62.9 58.7 Friedman P 0.38 fish H>F 11 
 Proteobacteria 12.4 5.9 2.7 Friedman P 2.4e-06 fish H>F 2 
@@ -86,6 +90,9 @@ log Fuso/Bacillota Friedman P 0.00047
 16 67.0 29.2
 17 61.8 30.3
 18 49.4 46.7
+of the q<.05 groups, also q<.05 in a paired hindgut-foregut test: 57 
+Cetobacterium % of reads: up 20 down 5 tied 1 mean change 17.75 CI 10.69 24.81 
+adjusting for log read depth: groups q<.05 17 | Cetobacterium q 0.024 
 
 ### core
 ASVs in >=85% samples 15  >=85% fish 26 
@@ -100,17 +107,17 @@ Foregut  Midgut Hindgut
    17.9    29.1    37.6 
 
 ### Q2 consistency
-shannon species x region F 1.56 R2 0.28 P 0.1614  | diet (species weighted equally) R2 0.41 exact P 0.417 n 60 
+shannon [weighted by fish: diet R2 0.144 exact P 0.283 ] shannon species x region F 1.56 R2 0.28 P 0.1614  | diet (species weighted equally) R2 0.41 exact P 0.417 n 60 
        Kuhlia_rupestris        Hephaestus_carbo Leiopotherapon_unicolor  Hephaestus_fuliginosus   Hephaestus_tulliensis       Scortum_parviceps 
                   -0.05                   -0.85                    0.18                   -0.08                   -0.21                   -0.59 
-chao1 species x region F 2.72 R2 0.4 P 0.0156  | diet (species weighted equally) R2 0.67 exact P 0.1 n 60 
+chao1 [weighted by fish: diet R2 0.298 exact P 0.067 ] chao1 species x region F 2.72 R2 0.4 P 0.0156  | diet (species weighted equally) R2 0.67 exact P 0.1 n 60 
        Kuhlia_rupestris        Hephaestus_carbo Leiopotherapon_unicolor  Hephaestus_fuliginosus   Hephaestus_tulliensis       Scortum_parviceps 
                    5.11                  -35.33                   64.60                   73.44                   63.55                  -53.73 
-observed species x region F 2.71 R2 0.4 P 0.0161  | diet (species weighted equally) R2 0.66 exact P 0.15 n 60 
+observed [weighted by fish: diet R2 0.296 exact P 0.067 ] observed species x region F 2.71 R2 0.4 P 0.0161  | diet (species weighted equally) R2 0.66 exact P 0.15 n 60 
        Kuhlia_rupestris        Hephaestus_carbo Leiopotherapon_unicolor  Hephaestus_fuliginosus   Hephaestus_tulliensis       Scortum_parviceps 
                    1.00                  -38.09                   62.75                   55.91                   51.35                  -64.35 
-composition species x region F 1.47 R2 0.27 P 1e-04  | diet (species weighted equally) R2 0.48 exact P 0.133 n 60 
-mean between-species correlation of foregut-hindgut shift 0.33 P 0.0011 
+composition [weighted by fish: diet R2 0.135 exact P 0.017 ] composition species x region F 1.47 R2 0.27 P 1e-04  | diet (species weighted equally) R2 0.47 exact P 0.217 n 60 
+mean between-species correlation of foregut-hindgut shift 0.32 P 7e-04 
 
 ### Q3 diet and site, composition
 diet, species weighted equally: R2 among species 0.579 exact P 0.033 mean R2 of all assignments 0.4 
@@ -133,13 +140,13 @@ multi-site species: same site 0.58 n 15  different site 0.78 n 18  different spe
 
 ### Q4 phylosymbiosis (exact Mantel)
 all Bray r 0.25 P 0.326 
-all Aitchison r -0.07 P 0.629 
+all Aitchison r -0.12 P 0.718 
 Foregut Bray r 0.17 P 0.278 
-Foregut Aitchison r -0.46 P 0.892 
+Foregut Aitchison r -0.5 P 0.91 
 Midgut Bray r 0.4 P 0.203 
-Midgut Aitchison r 0.1 P 0.328 
+Midgut Aitchison r 0 P 0.424 
 Hindgut Bray r -0.01 P 0.444 
-Hindgut Aitchison r 0.11 P 0.299 
+Hindgut Aitchison r 0.13 P 0.285 
 
 ### Q3 diet, alpha diversity: exact reassignment of diet among species (no phylogeny)
 shannon exact P 0.033 
@@ -162,10 +169,10 @@ fsp                       Basalt_Ck Behana_Creek Burdekin_HRR Burdekin_Sellheim 
   Scortum_parviceps               1            0            4                 0              0             0                0               0        0           0
 
 ### checks
-dispersion (distance to centroid) 0.611 0.546 0.503 
+dispersion (distance to spatial median) 0.611 0.546 0.503 
 core ASVs seen in all six species 26 of 26 
-rarefied counts genera 99 q<.05 46 | Cetobacterium q 2.6e-05 fish up 23 | Clostridium q 0.013 up 21 
-without candidate contaminants genera 93 q<.05 47 | Cetobacterium q 4.6e-05 fish up 23 | Clostridium q 0.0071 up 21 
+rarefied counts groups 107 q<.05 49 | Cetobacterium q 2.4e-05 fish up 23 | Clostridium q 0.014 up 21 
+without candidate contaminants groups 103 q<.05 51 | Cetobacterium q 4.2e-05 fish up 23 | Clostridium q 0.0082 up 21 
                         Foregut Midgut Hindgut
 Kuhlia_rupestris            6.5   18.2    36.8
 Hephaestus_carbo            3.4    5.6    28.2
@@ -191,8 +198,8 @@ phyla by mean %      Firmicutes   Fusobacteriota   Proteobacteria Actinobacterio
             59.4             23.0              7.0              6.3              1.3              1.0 
 Clostridium_sensu_stricto_1               Cetobacterium   Peptostreptococcaceae (f)         Lachnospiraceae (f)             Paraclostridium              Clostridia (c) 
                       27.81                       21.65                        8.92                        5.77                        2.18                        1.41 
-           Terrisporobacter           Anaerosporobacter                     Kocuria        Fusobacteriaceae (f) 
-                       1.31                        1.21                        1.07                        1.04 
+           Terrisporobacter           Anaerosporobacter         Ruminococcaceae (f)                     Kocuria 
+                       1.31                        1.21                        1.09                        1.07 
                            F   M   H FM  FH MH FMH
 Kuhlia_rupestris         377 327 303 37  18 63 123
 Hephaestus_carbo         258 172 168 17  20 35 105
@@ -202,21 +209,21 @@ Hephaestus_tulliensis    456 348 631 50  58 68 287
 Scortum_parviceps       1135 522 678 45  30 56 166
 
 ### Bayesian phylogenetic mixed models
-main shannon Rhat 1 min ESS 4933 | variance share phylo 0.19 Species 0.14 Site 0.15 Individual 0.22 units 0.31 
-no site shannon Rhat 1.004 min ESS 5000 | variance share phylo 0.17 Species 0.12 Individual 0.32 units 0.38 
-inverse-gamma shannon Rhat 1.015 min ESS 4735 | variance share phylo 0.1 Species 0.07 Site 0.1 Individual 0.29 units 0.43 
-no Kuhlia shannon Rhat 1.003 min ESS 5000 | variance share phylo 0.24 Species 0.19 Site 0.13 Individual 0.13 units 0.31 
-merged Burdekin shannon Rhat 1.002 min ESS 5000 | variance share phylo 0.19 Species 0.14 Site 0.17 Individual 0.2 units 0.3 
-main chao1 Rhat 1 min ESS 5000 | variance share phylo 0.2 Species 0.15 Site 0.29 Individual 0.13 units 0.22 
-no site chao1 Rhat 1.006 min ESS 5000 | variance share phylo 0.19 Species 0.14 Individual 0.35 units 0.33 
-inverse-gamma chao1 Rhat 1.011 min ESS 4736 | variance share phylo 0.12 Species 0.09 Site 0.29 Individual 0.19 units 0.32 
-no Kuhlia chao1 Rhat 1.001 min ESS 4773 | variance share phylo 0.23 Species 0.19 Site 0.33 Individual 0.08 units 0.16 
-merged Burdekin chao1 Rhat 1.002 min ESS 4640 | variance share phylo 0.21 Species 0.16 Site 0.31 Individual 0.11 units 0.21 
-main observed Rhat 1 min ESS 5000 | variance share phylo 0.2 Species 0.15 Site 0.28 Individual 0.14 units 0.23 
-no site observed Rhat 1.005 min ESS 5000 | variance share phylo 0.18 Species 0.14 Individual 0.34 units 0.34 
-inverse-gamma observed Rhat 1.012 min ESS 4738 | variance share phylo 0.11 Species 0.09 Site 0.27 Individual 0.2 units 0.33 
-no Kuhlia observed Rhat 1.002 min ESS 4793 | variance share phylo 0.23 Species 0.19 Site 0.32 Individual 0.09 units 0.17 
-merged Burdekin observed Rhat 1.003 min ESS 4716 | variance share phylo 0.21 Species 0.16 Site 0.29 Individual 0.12 units 0.22 
+main shannon Rhat 1 min ESS 4933 max Rhat variances 1.032 | variance share phylo 0.19 Species 0.14 Site 0.15 Individual 0.22 units 0.31 | phylo+species+site 0.471 0.056 0.905 
+no site shannon Rhat 1.004 min ESS 5000 max Rhat variances 1.034 | variance share phylo 0.17 Species 0.12 Individual 0.32 units 0.38 | phylo+species+site  
+inverse-gamma shannon Rhat 1.015 min ESS 4735 max Rhat variances 1.182 | variance share phylo 0.1 Species 0.07 Site 0.1 Individual 0.29 units 0.43 | phylo+species+site 0.278 0.017 0.82 
+no Kuhlia shannon Rhat 1.003 min ESS 5000 max Rhat variances 1.256 | variance share phylo 0.24 Species 0.19 Site 0.13 Individual 0.13 units 0.31 | phylo+species+site 0.562 0.074 0.958 
+merged Burdekin shannon Rhat 1.002 min ESS 5000 max Rhat variances 1.12 | variance share phylo 0.19 Species 0.14 Site 0.17 Individual 0.2 units 0.3 | phylo+species+site 0.507 0.067 0.92 
+main chao1 Rhat 1 min ESS 5000 max Rhat variances 1.119 | variance share phylo 0.2 Species 0.15 Site 0.29 Individual 0.13 units 0.22 | phylo+species+site 0.645 0.148 0.95 
+no site chao1 Rhat 1.006 min ESS 5000 max Rhat variances 1.026 | variance share phylo 0.19 Species 0.14 Individual 0.35 units 0.33 | phylo+species+site  
+inverse-gamma chao1 Rhat 1.011 min ESS 4736 max Rhat variances 1.171 | variance share phylo 0.12 Species 0.09 Site 0.29 Individual 0.19 units 0.32 | phylo+species+site 0.492 0.036 0.923 
+no Kuhlia chao1 Rhat 1.001 min ESS 4773 max Rhat variances 1.21 | variance share phylo 0.23 Species 0.19 Site 0.33 Individual 0.08 units 0.16 | phylo+species+site 0.756 0.253 0.978 
+merged Burdekin chao1 Rhat 1.002 min ESS 4640 max Rhat variances 1.097 | variance share phylo 0.21 Species 0.16 Site 0.31 Individual 0.11 units 0.21 | phylo+species+site 0.684 0.199 0.957 
+main observed Rhat 1 min ESS 5000 max Rhat variances 1.087 | variance share phylo 0.2 Species 0.15 Site 0.28 Individual 0.14 units 0.23 | phylo+species+site 0.629 0.13 0.948 
+no site observed Rhat 1.005 min ESS 5000 max Rhat variances 1.017 | variance share phylo 0.18 Species 0.14 Individual 0.34 units 0.34 | phylo+species+site  
+inverse-gamma observed Rhat 1.012 min ESS 4738 max Rhat variances 1.167 | variance share phylo 0.11 Species 0.09 Site 0.27 Individual 0.2 units 0.33 | phylo+species+site 0.47 0.033 0.917 
+no Kuhlia observed Rhat 1.002 min ESS 4793 max Rhat variances 1.195 | variance share phylo 0.23 Species 0.19 Site 0.32 Individual 0.09 units 0.17 | phylo+species+site 0.744 0.24 0.977 
+merged Burdekin observed Rhat 1.003 min ESS 4716 max Rhat variances 1.064 | variance share phylo 0.21 Species 0.16 Site 0.29 Individual 0.12 units 0.22 | phylo+species+site 0.668 0.174 0.955 
            model response             term    mean        lo        hi  pMCMC
             main  shannon     DietOmnivore   0.817   -0.5973   2.16496 0.1626
             main  shannon    DietHerbivore   0.537   -0.9859   2.07181 0.3472
@@ -280,6 +287,7 @@ merged Burdekin observed Rhat 1.003 min ESS 4716 | variance share phylo 0.21 Spe
  merged Burdekin observed GutRegionHindgut  11.049  -18.4355  40.68446 0.4534
 
 ### sensitivity: gut region
+candidate contaminant genera listed 35 detected 16 : Acinetobacter, Aeromicrobium, Bacillus, Bradyrhizobium, Brevundimonas, Corynebacterium, Cutibacterium, Devosia, Kocuria, Mesorhizobium, Methylobacterium-Methylorubrum, Micrococcus, Novosphingobium, Pseudomonas, Rhodococcus, Sphingomonas 
 listed genera % reads: median 1.3 max 21.1 rho with depth -0.72 by region 6.3 3.4 1.7 
 no Cyanobacteria depth 6700 composition R2 0.039 P 1e-04 | gut LMM P shannon 0.017 chao1 0.00044 
 no candidate contaminants depth 5629 composition R2 0.038 P 1e-04 | gut LMM P shannon 0.018 chao1 0.0027 
